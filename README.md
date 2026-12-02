@@ -7,6 +7,7 @@
 
 ![Real robot demo](assets/real_robot_demo.gif)
 *
+
 실물 로봇 실행 장면 (2배속). 위: 과제 1 (독립 병렬), 아래: 과제 2 (순차 협력). 왼쪽: Diffusion Policy, 오른쪽: ACT.*
 
 ---
