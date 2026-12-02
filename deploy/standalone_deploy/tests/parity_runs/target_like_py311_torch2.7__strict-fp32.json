@@ -1,0 +1,199 @@
+{
+  "label": "target_like_py311_torch2.7__strict-fp32",
+  "python": "3.11.16",
+  "torch": "2.7.0+cu128",
+  "numpy": "1.26.0",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "blocked_imports": [
+    "lerobot",
+    "diffusers",
+    "einops",
+    "torchvision"
+  ],
+  "lerobot_in_sys_modules": false,
+  "time": "2026-10-15 16:09:44",
+  "numerics": "strict-fp32",
+  "cudnn": 92400,
+  "act": {
+    "policy": "act",
+    "device": "cuda",
+    "load_ok": true,
+    "action_shape": [
+      745,
+      14
+    ],
+    "reference_shape": [
+      745,
+      14
+    ],
+    "all_finite": true,
+    "raw_action_mae": 4.0299283909916994e-07,
+    "raw_action_max_abs_err": 9.5367431640625e-06,
+    "target_max_abs_err_rad": 2.384185791015625e-06,
+    "per_joint_max_abs_err": [
+      1.9073486328125e-06,
+      4.76837158203125e-06,
+      3.337860107421875e-06,
+      5.245208740234375e-06,
+      1.1920928955078125e-06,
+      2.1457672119140625e-06,
+      2.1457672119140625e-06,
+      2.1457672119140625e-06,
+      9.5367431640625e-06,
+      7.62939453125e-06,
+      1.430511474609375e-06,
+      1.6689300537109375e-06,
+      2.384185791015625e-06,
+      2.86102294921875e-06
+    ],
+    "first_step_over_tol": null,
+    "steps_over_tol": 0,
+    "tol": 1e-05,
+    "new_inference_flags_identical": true,
+    "inference_steps": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "queue_boundary_99_100": {
+      "new_inference": [
+        false,
+        true
+      ],
+      "reference_new_inference": [
+        false,
+        true
+      ],
+      "max_abs_err": [
+        9.5367431640625e-07,
+        1.9073486328125e-06
+      ]
+    },
+    "reset_reproducible_max_abs_diff": 0.0,
+    "reference_reset_reproducible_max_abs_diff": 0.0,
+    "clip_count": 1103,
+    "reference_clip_count": 1103,
+    "standalone_ms_new_inference": {
+      "mean": 1.4120768753400625,
+      "max": 1.5246100010699593
+    },
+    "standalone_ms_queue_pop": {
+      "mean": 0.02054853867804202,
+      "max": 0.05047800004831515
+    },
+    "reference_ms_new_inference": {
+      "mean": 3.4848410000449803,
+      "max": 6.128846998763038
+    },
+    "reference_ms_queue_pop": {
+      "mean": 0.4880038195280115
+    },
+    "pass": true
+  },
+  "diffusion": {
+    "policy": "diffusion",
+    "device": "cuda",
+    "load_ok": true,
+    "action_shape": [
+      745,
+      14
+    ],
+    "reference_shape": [
+      745,
+      14
+    ],
+    "all_finite": true,
+    "raw_action_mae": 0.0,
+    "raw_action_max_abs_err": 0.0,
+    "target_max_abs_err_rad": 0.0,
+    "per_joint_max_abs_err": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_step_over_tol": null,
+    "steps_over_tol": 0,
+    "tol": 1e-05,
+    "new_inference_flags_identical": true,
+    "inference_steps": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      88
+    ],
+    "queue_boundary_7_8": {
+      "new_inference": [
+        false,
+        true
+      ],
+      "reference_new_inference": [
+        false,
+        true
+      ],
+      "max_abs_err": [
+        0.0,
+        0.0
+      ]
+    },
+    "reset_reproducible_max_abs_diff": 0.0,
+    "reference_reset_reproducible_max_abs_diff": 0.0,
+    "clip_count": 0,
+    "reference_clip_count": 0,
+    "standalone_ms_new_inference": {
+      "mean": 69.89575219151757,
+      "max": 71.44267299918283
+    },
+    "standalone_ms_queue_pop": {
+      "mean": 0.13346022276084235,
+      "max": 0.39274600021599326
+    },
+    "reference_ms_new_inference": {
+      "mean": 80.97739165961994,
+      "max": 104.35647499980405
+    },
+    "reference_ms_queue_pop": {
+      "mean": 0.6709826390360049
+    },
+    "scheduler_alphas_cumprod_identical": true,
+    "scheduler_timesteps": [
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0
+    ],
+    "scheduler_timesteps_identical": true,
+    "pass": true
+  },
+  "lerobot_in_sys_modules_after": false
+}

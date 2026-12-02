@@ -1,0 +1,91 @@
+{
+  "source_dir": "/media/jiheon/A/task2_final",
+  "exported_at": "2026-10-15 15:59:51",
+  "python": "3.12.14",
+  "act_export": {
+    "kept_tensors": 78,
+    "dropped_tensors": 56,
+    "dropped_prefixes": [
+      "vae_encoder",
+      "vae_encoder_action_input_proj",
+      "vae_encoder_cls_embed",
+      "vae_encoder_latent_output_proj",
+      "vae_encoder_pos_enc",
+      "vae_encoder_robot_state_input_proj"
+    ]
+  },
+  "diffusion_export": {
+    "kept_tensors": 148
+  },
+  "act_reference": {
+    "steps": 745,
+    "inferences": 8,
+    "reset_repeat_max_abs_diff": 0.0,
+    "lerobot": "0.6.1",
+    "torch": "2.11.0+cu128",
+    "diffusers": "0.39.0",
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+    "cudnn": 91900,
+    "numerics": "pytorch-default"
+  },
+  "diffusion_reference": {
+    "steps": 745,
+    "inferences": 94,
+    "reset_repeat_max_abs_diff": 0.0,
+    "lerobot": "0.6.1",
+    "torch": "2.11.0+cu128",
+    "diffusers": "0.39.0",
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+    "cudnn": 91900,
+    "numerics": "pytorch-default"
+  },
+  "act_reference_strict-fp32": {
+    "steps": 745,
+    "inferences": 8,
+    "reset_repeat_max_abs_diff": 0.0,
+    "lerobot": "0.6.1",
+    "torch": "2.11.0+cu128",
+    "diffusers": "0.39.0",
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+    "cudnn": 91900,
+    "numerics": "strict-fp32"
+  },
+  "diffusion_reference_strict-fp32": {
+    "steps": 745,
+    "inferences": 94,
+    "reset_repeat_max_abs_diff": 0.0,
+    "lerobot": "0.6.1",
+    "torch": "2.11.0+cu128",
+    "diffusers": "0.39.0",
+    "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+    "cudnn": 91900,
+    "numerics": "strict-fp32"
+  },
+  "originals_unchanged": true,
+  "original_sha256": {
+    "act/README.md": "9496088d050e202a45391e6956ab6263f328bfe4be4c8f48940ea1e6e36d1877",
+    "act/demo_check.npz": "9043fafc09da1d4a6c30eb273726d1123421e7452b1a99ba40471fc834e63e96",
+    "act/hw_spec.json": "09696dcc8780ff52b92ce95866e97896442d34cb844d2af9d29362e0bf0f9952",
+    "act/infer.py": "1b9c46b8db0b8a0f4fdd8d892e8a06188f26b970431fc294a2a57372b8c00bba",
+    "act/pretrained_model/config.json": "d95ce703fa97eac436ac54f43e0f81a1043d0dd9da12ad595124c2d0cfb0daff",
+    "act/pretrained_model/model.safetensors": "72a7d53ae06441b89332a0b04acf5f24561f64c5dcc816ddc1e1f6d1a90d4dc7",
+    "act/pretrained_model/policy_postprocessor.json": "ee37b39ca2c4815e8645730c5668052409f3eaf0a04c110de7fd2a0d34220ae3",
+    "act/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "2b7ca109b3608327d5ff56ff893d91e98bbbd0e7011e7f9de370a9afc398d56a",
+    "act/pretrained_model/policy_preprocessor.json": "fe43495dae5478b210584d9b4f95a193ad01ebda49784e680a7209c7282fea0a",
+    "act/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors": "2b7ca109b3608327d5ff56ff893d91e98bbbd0e7011e7f9de370a9afc398d56a",
+    "act/pretrained_model/train_config.json": "2d04a6d23068501474bb104da2adbd1be39e8b77cad2d4ad9c8eee9884e5030d",
+    "act/setup_robot_pc.sh": "c724e546a59d8210f925bbb3572e378d55aaeba1bb4fd3a37783bc83f8b4d2c3",
+    "diffusion_5000ep/README.md": "ac26268b466f1ec16e213c1196b811f863f592fca475bfc1ace459dc4eb0e9e6",
+    "diffusion_5000ep/demo_check.npz": "9043fafc09da1d4a6c30eb273726d1123421e7452b1a99ba40471fc834e63e96",
+    "diffusion_5000ep/hw_spec.json": "22fb896bf9a104f73206e541d02bdb334252139263559ea9d5059a1faa8d8580",
+    "diffusion_5000ep/infer.py": "64d54aac7388ba8a2268a0bd4756e2c205733eb94a188e83017125b58aa8b428",
+    "diffusion_5000ep/pretrained_model/config.json": "3d02ffa34e18e57b9c8a53ee4c3a710b0c07004bc584227843394a9c5d5a2700",
+    "diffusion_5000ep/pretrained_model/model.safetensors": "b284e76e880e5ca1d6fda19538b3a7ba78c70b49b07730303d4cbdde7bbded24",
+    "diffusion_5000ep/pretrained_model/policy_postprocessor.json": "71f494742a8b20d632269a26e3db6c51d91577047d56d7212e1eed8174a5cdd9",
+    "diffusion_5000ep/pretrained_model/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "2b7ca109b3608327d5ff56ff893d91e98bbbd0e7011e7f9de370a9afc398d56a",
+    "diffusion_5000ep/pretrained_model/policy_preprocessor.json": "551c694210e989844f4ee8728771437f22ba957ba1f95c465a8f6ea22589f910",
+    "diffusion_5000ep/pretrained_model/policy_preprocessor_step_3_normalizer_processor.safetensors": "2b7ca109b3608327d5ff56ff893d91e98bbbd0e7011e7f9de370a9afc398d56a",
+    "diffusion_5000ep/pretrained_model/train_config.json": "f490c552a7586cf5c008d8e527cc9525c7720b28292dff1901141d236ae23225",
+    "diffusion_5000ep/setup_robot_pc.sh": "c724e546a59d8210f925bbb3572e378d55aaeba1bb4fd3a37783bc83f8b4d2c3"
+  }
+}

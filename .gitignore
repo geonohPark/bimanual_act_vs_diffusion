@@ -1,0 +1,33 @@
+# 데이터·모델 (용량이 커서 저장소에 올리지 않음. 필요하면 외부 링크로 공유)
+*.hdf5
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+data/
+outputs/
+checkpoints/
+results/raw/
+*.mp4
+
+# 로그·임시 파일
+*.log
+*.bak*
+wandb/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# 에디터·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 결과 로그는 포함
+!results/**/*.log

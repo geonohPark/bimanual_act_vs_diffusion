@@ -1,0 +1,54 @@
+{
+  "python": "3.11.16",
+  "python_ok_3_11": true,
+  "source_scan": {
+    "files_scanned": 24,
+    "forbidden_import_lines": [],
+    "absolute_path_hits": []
+  },
+  "relocated_dry_run": {
+    "act": {
+      "returncode": 0,
+      "last_line": "step   2 new_inference=False    0.05 ms  raw=[-0.0646 -0.8229 -0.3596  0.3746  0.0735  2.7572 -2.7582  0.2251 -1.401  -0.3674  1.0819 -0.1876  2.7732 -2.7731]  ",
+      "stderr_tail": ""
+    },
+    "diffusion": {
+      "returncode": 0,
+      "last_line": "step   2 new_inference=False    0.16 ms  raw=[ 0.2134 -0.5581 -0.3797 -0.2052  0.196   2.7739 -2.771  -0.1732 -1.3992 -0.362   1.1444 -0.978   2.7801 -2.7815]  ",
+      "stderr_tail": ""
+    }
+  },
+  "guarded_runtime": {
+    "third_party_top_level_imported": [
+      "__mp_main__",
+      "_cython_3_0_2",
+      "cython_runtime",
+      "numpy",
+      "safetensors",
+      "torch",
+      "torchgen",
+      "tqdm",
+      "typing_extensions"
+    ],
+    "direct_runtime_dependencies": [
+      "torch",
+      "numpy",
+      "safetensors"
+    ],
+    "act_cpu_fallback": {
+      "ok": true,
+      "first_step_ms": 11.091222999311867
+    },
+    "diffusion_cpu_without_flag": "refused: Diffusion on CPU takes ~0.4-0.5 s per inference (DDIM 10) and cannot keep the 50 Hz loop. Use a CUDA GPU, or pass --allow-slow-cpu for offline testing only.",
+    "diffusion_cpu_allow_slow": {
+      "ok": true,
+      "first_inference_ms": 432.70973800099455
+    },
+    "act_cuda_step_ok": true,
+    "diffusion_cuda_step_ok": true,
+    "blocked_modules_present": [],
+    "outbound_connection_attempts": []
+  },
+  "torch": "2.7.0+cu128",
+  "pass": true
+}

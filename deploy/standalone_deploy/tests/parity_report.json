@@ -1,0 +1,1273 @@
+{
+  "tolerance_max_abs_action_error": 1e-05,
+  "reference": {
+    "act_reference": {
+      "steps": 745,
+      "inferences": 8,
+      "reset_repeat_max_abs_diff": 0.0,
+      "lerobot": "0.6.1",
+      "torch": "2.11.0+cu128",
+      "diffusers": "0.39.0",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cudnn": 91900,
+      "numerics": "pytorch-default"
+    },
+    "diffusion_reference": {
+      "steps": 745,
+      "inferences": 94,
+      "reset_repeat_max_abs_diff": 0.0,
+      "lerobot": "0.6.1",
+      "torch": "2.11.0+cu128",
+      "diffusers": "0.39.0",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cudnn": 91900,
+      "numerics": "pytorch-default"
+    },
+    "act_reference_strict-fp32": {
+      "steps": 745,
+      "inferences": 8,
+      "reset_repeat_max_abs_diff": 0.0,
+      "lerobot": "0.6.1",
+      "torch": "2.11.0+cu128",
+      "diffusers": "0.39.0",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cudnn": 91900,
+      "numerics": "strict-fp32"
+    },
+    "diffusion_reference_strict-fp32": {
+      "steps": 745,
+      "inferences": 94,
+      "reset_repeat_max_abs_diff": 0.0,
+      "lerobot": "0.6.1",
+      "torch": "2.11.0+cu128",
+      "diffusers": "0.39.0",
+      "cuda_device": "NVIDIA GeForce RTX 5070 Ti",
+      "cudnn": 91900,
+      "numerics": "strict-fp32"
+    }
+  },
+  "originals_unchanged_during_export": true,
+  "parity_runs": [
+    {
+      "label": "target_like_py311_torch2.7__pytorch-default",
+      "python": "3.11.16",
+      "torch": "2.7.0+cu128",
+      "numpy": "1.26.0",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "blocked_imports": [
+        "lerobot",
+        "diffusers",
+        "einops",
+        "torchvision"
+      ],
+      "lerobot_in_sys_modules": false,
+      "time": "2026-10-15 16:09:21",
+      "numerics": "pytorch-default",
+      "cudnn": 92400,
+      "act": {
+        "policy": "act",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 4.0299283909916994e-07,
+        "raw_action_max_abs_err": 9.5367431640625e-06,
+        "target_max_abs_err_rad": 2.384185791015625e-06,
+        "per_joint_max_abs_err": [
+          1.9073486328125e-06,
+          4.76837158203125e-06,
+          3.337860107421875e-06,
+          5.245208740234375e-06,
+          1.1920928955078125e-06,
+          2.1457672119140625e-06,
+          2.1457672119140625e-06,
+          2.1457672119140625e-06,
+          9.5367431640625e-06,
+          7.62939453125e-06,
+          1.430511474609375e-06,
+          1.6689300537109375e-06,
+          2.384185791015625e-06,
+          2.86102294921875e-06
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "queue_boundary_99_100": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            9.5367431640625e-07,
+            1.9073486328125e-06
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 1103,
+        "reference_clip_count": 1103,
+        "standalone_ms_new_inference": {
+          "mean": 1.417663625034038,
+          "max": 1.489087000663858
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.02116975173024174,
+          "max": 0.07054799971228931
+        },
+        "reference_ms_new_inference": {
+          "mean": 3.3342896247177123,
+          "max": 4.0522339986637235
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.5695853324412844
+        },
+        "pass": true
+      },
+      "diffusion": {
+        "policy": "diffusion",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0003336966910865158,
+        "raw_action_max_abs_err": 0.0037741661071777344,
+        "target_max_abs_err_rad": 0.0009436607360839844,
+        "per_joint_max_abs_err": [
+          0.0007283687591552734,
+          0.002213418483734131,
+          0.0026988983154296875,
+          0.0014128684997558594,
+          0.0008747577667236328,
+          0.0007383190095424652,
+          0.0006656646728515625,
+          0.0007378458976745605,
+          0.0037741661071777344,
+          0.0034894943237304688,
+          0.0016465187072753906,
+          0.0006866455078125,
+          0.0008871108293533325,
+          0.0006618499755859375
+        ],
+        "first_step_over_tol": 0,
+        "steps_over_tol": 745,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88
+        ],
+        "queue_boundary_7_8": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0005445480346679688,
+            0.0007615089416503906
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 0,
+        "reference_clip_count": 0,
+        "standalone_ms_new_inference": {
+          "mean": 27.509353872370955,
+          "max": 28.795966998586664
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.13237434249795016,
+          "max": 0.3626770012488123
+        },
+        "reference_ms_new_inference": {
+          "mean": 31.056814329724844,
+          "max": 55.15560200001346
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.6326893809383684
+        },
+        "scheduler_alphas_cumprod_identical": true,
+        "scheduler_timesteps": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0
+        ],
+        "scheduler_timesteps_identical": true,
+        "pass": false
+      },
+      "lerobot_in_sys_modules_after": false
+    },
+    {
+      "label": "target_like_py311_torch2.7__strict-fp32",
+      "python": "3.11.16",
+      "torch": "2.7.0+cu128",
+      "numpy": "1.26.0",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "blocked_imports": [
+        "lerobot",
+        "diffusers",
+        "einops",
+        "torchvision"
+      ],
+      "lerobot_in_sys_modules": false,
+      "time": "2026-10-15 16:09:44",
+      "numerics": "strict-fp32",
+      "cudnn": 92400,
+      "act": {
+        "policy": "act",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 4.0299283909916994e-07,
+        "raw_action_max_abs_err": 9.5367431640625e-06,
+        "target_max_abs_err_rad": 2.384185791015625e-06,
+        "per_joint_max_abs_err": [
+          1.9073486328125e-06,
+          4.76837158203125e-06,
+          3.337860107421875e-06,
+          5.245208740234375e-06,
+          1.1920928955078125e-06,
+          2.1457672119140625e-06,
+          2.1457672119140625e-06,
+          2.1457672119140625e-06,
+          9.5367431640625e-06,
+          7.62939453125e-06,
+          1.430511474609375e-06,
+          1.6689300537109375e-06,
+          2.384185791015625e-06,
+          2.86102294921875e-06
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "queue_boundary_99_100": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            9.5367431640625e-07,
+            1.9073486328125e-06
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 1103,
+        "reference_clip_count": 1103,
+        "standalone_ms_new_inference": {
+          "mean": 1.4120768753400625,
+          "max": 1.5246100010699593
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.02054853867804202,
+          "max": 0.05047800004831515
+        },
+        "reference_ms_new_inference": {
+          "mean": 3.4848410000449803,
+          "max": 6.128846998763038
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.4880038195280115
+        },
+        "pass": true
+      },
+      "diffusion": {
+        "policy": "diffusion",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0,
+        "raw_action_max_abs_err": 0.0,
+        "target_max_abs_err_rad": 0.0,
+        "per_joint_max_abs_err": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88
+        ],
+        "queue_boundary_7_8": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 0,
+        "reference_clip_count": 0,
+        "standalone_ms_new_inference": {
+          "mean": 69.89575219151757,
+          "max": 71.44267299918283
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.13346022276084235,
+          "max": 0.39274600021599326
+        },
+        "reference_ms_new_inference": {
+          "mean": 80.97739165961994,
+          "max": 104.35647499980405
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.6709826390360049
+        },
+        "scheduler_alphas_cumprod_identical": true,
+        "scheduler_timesteps": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0
+        ],
+        "scheduler_timesteps_identical": true,
+        "pass": true
+      },
+      "lerobot_in_sys_modules_after": false
+    },
+    {
+      "label": "training_pc_py312_torch2.11__pytorch-default",
+      "python": "3.12.14",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.2.6",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "blocked_imports": [
+        "lerobot",
+        "diffusers",
+        "einops",
+        "torchvision"
+      ],
+      "lerobot_in_sys_modules": false,
+      "time": "2026-10-15 16:09:14",
+      "numerics": "pytorch-default",
+      "cudnn": 91900,
+      "act": {
+        "policy": "act",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0,
+        "raw_action_max_abs_err": 0.0,
+        "target_max_abs_err_rad": 0.0,
+        "per_joint_max_abs_err": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "queue_boundary_99_100": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 1103,
+        "reference_clip_count": 1103,
+        "standalone_ms_new_inference": {
+          "mean": 1.3958152501345467,
+          "max": 2.0253880011296133
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.019954173689777772,
+          "max": 0.05649699960486032
+        },
+        "reference_ms_new_inference": {
+          "mean": 3.3342896247177123,
+          "max": 4.0522339986637235
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.5695853324412844
+        },
+        "pass": true
+      },
+      "diffusion": {
+        "policy": "diffusion",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0,
+        "raw_action_max_abs_err": 0.0,
+        "target_max_abs_err_rad": 0.0,
+        "per_joint_max_abs_err": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88
+        ],
+        "queue_boundary_7_8": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 0,
+        "reference_clip_count": 0,
+        "standalone_ms_new_inference": {
+          "mean": 26.552926265836465,
+          "max": 35.95047799899476
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.13550263133172083,
+          "max": 0.5091139992146054
+        },
+        "reference_ms_new_inference": {
+          "mean": 31.056814329724844,
+          "max": 55.15560200001346
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.6326893809383684
+        },
+        "scheduler_alphas_cumprod_identical": true,
+        "scheduler_timesteps": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0
+        ],
+        "scheduler_timesteps_identical": true,
+        "pass": true
+      },
+      "lerobot_in_sys_modules_after": false
+    },
+    {
+      "label": "training_pc_py312_torch2.11__strict-fp32",
+      "python": "3.12.14",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.2.6",
+      "cuda": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "blocked_imports": [
+        "lerobot",
+        "diffusers",
+        "einops",
+        "torchvision"
+      ],
+      "lerobot_in_sys_modules": false,
+      "time": "2026-10-15 16:09:28",
+      "numerics": "strict-fp32",
+      "cudnn": 91900,
+      "act": {
+        "policy": "act",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0,
+        "raw_action_max_abs_err": 0.0,
+        "target_max_abs_err_rad": 0.0,
+        "per_joint_max_abs_err": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          100,
+          200,
+          300,
+          400,
+          500,
+          600,
+          700
+        ],
+        "queue_boundary_99_100": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 1103,
+        "reference_clip_count": 1103,
+        "standalone_ms_new_inference": {
+          "mean": 1.513826875225277,
+          "max": 2.1365730008255923
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.021700070575482257,
+          "max": 0.1553390011395095
+        },
+        "reference_ms_new_inference": {
+          "mean": 3.4848410000449803,
+          "max": 6.128846998763038
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.4880038195280115
+        },
+        "pass": true
+      },
+      "diffusion": {
+        "policy": "diffusion",
+        "device": "cuda",
+        "load_ok": true,
+        "action_shape": [
+          745,
+          14
+        ],
+        "reference_shape": [
+          745,
+          14
+        ],
+        "all_finite": true,
+        "raw_action_mae": 0.0,
+        "raw_action_max_abs_err": 0.0,
+        "target_max_abs_err_rad": 0.0,
+        "per_joint_max_abs_err": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "first_step_over_tol": null,
+        "steps_over_tol": 0,
+        "tol": 1e-05,
+        "new_inference_flags_identical": true,
+        "inference_steps": [
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64,
+          72,
+          80,
+          88
+        ],
+        "queue_boundary_7_8": {
+          "new_inference": [
+            false,
+            true
+          ],
+          "reference_new_inference": [
+            false,
+            true
+          ],
+          "max_abs_err": [
+            0.0,
+            0.0
+          ]
+        },
+        "reset_reproducible_max_abs_diff": 0.0,
+        "reference_reset_reproducible_max_abs_diff": 0.0,
+        "clip_count": 0,
+        "reference_clip_count": 0,
+        "standalone_ms_new_inference": {
+          "mean": 69.59725807443667,
+          "max": 71.3782259990694
+        },
+        "standalone_ms_queue_pop": {
+          "mean": 0.14139671275495805,
+          "max": 0.5118989993206924
+        },
+        "reference_ms_new_inference": {
+          "mean": 80.97739165961994,
+          "max": 104.35647499980405
+        },
+        "reference_ms_queue_pop": {
+          "mean": 0.6709826390360049
+        },
+        "scheduler_alphas_cumprod_identical": true,
+        "scheduler_timesteps": [
+          90,
+          80,
+          70,
+          60,
+          50,
+          40,
+          30,
+          20,
+          10,
+          0
+        ],
+        "scheduler_timesteps_identical": true,
+        "pass": true
+      },
+      "lerobot_in_sys_modules_after": false
+    }
+  ],
+  "independence": {
+    "python": "3.11.16",
+    "python_ok_3_11": true,
+    "source_scan": {
+      "files_scanned": 24,
+      "forbidden_import_lines": [],
+      "absolute_path_hits": []
+    },
+    "relocated_dry_run": {
+      "act": {
+        "returncode": 0,
+        "last_line": "step   2 new_inference=False    0.05 ms  raw=[-0.0646 -0.8229 -0.3596  0.3746  0.0735  2.7572 -2.7582  0.2251 -1.401  -0.3674  1.0819 -0.1876  2.7732 -2.7731]  ",
+        "stderr_tail": ""
+      },
+      "diffusion": {
+        "returncode": 0,
+        "last_line": "step   2 new_inference=False    0.16 ms  raw=[ 0.2134 -0.5581 -0.3797 -0.2052  0.196   2.7739 -2.771  -0.1732 -1.3992 -0.362   1.1444 -0.978   2.7801 -2.7815]  ",
+        "stderr_tail": ""
+      }
+    },
+    "guarded_runtime": {
+      "third_party_top_level_imported": [
+        "__mp_main__",
+        "_cython_3_0_2",
+        "cython_runtime",
+        "numpy",
+        "safetensors",
+        "torch",
+        "torchgen",
+        "tqdm",
+        "typing_extensions"
+      ],
+      "direct_runtime_dependencies": [
+        "torch",
+        "numpy",
+        "safetensors"
+      ],
+      "act_cpu_fallback": {
+        "ok": true,
+        "first_step_ms": 11.091222999311867
+      },
+      "diffusion_cpu_without_flag": "refused: Diffusion on CPU takes ~0.4-0.5 s per inference (DDIM 10) and cannot keep the 50 Hz loop. Use a CUDA GPU, or pass --allow-slow-cpu for offline testing only.",
+      "diffusion_cpu_allow_slow": {
+        "ok": true,
+        "first_inference_ms": 432.70973800099455
+      },
+      "act_cuda_step_ok": true,
+      "diffusion_cuda_step_ok": true,
+      "blocked_modules_present": [],
+      "outbound_connection_attempts": []
+    },
+    "torch": "2.7.0+cu128",
+    "pass": true
+  },
+  "tcp": {
+    "python": "3.11.16",
+    "act": {
+      "policy": "act",
+      "startup_s": 1.5021822452545166,
+      "health": {
+        "ok": true,
+        "protocol": "omx-policy-tcp/1",
+        "policy": "act",
+        "runtime": "standalone",
+        "uses_lerobot": false,
+        "obs_dim": 20,
+        "state_dim": 14,
+        "env_state_dim": 6,
+        "action_dim": 14,
+        "n_obs_steps": 1,
+        "chunk_size": 100,
+        "n_action_steps": 100,
+        "device": "cuda",
+        "numerics": "pytorch-default",
+        "cudnn_allow_tf32": true,
+        "matmul_allow_tf32": false,
+        "policy_step": 0,
+        "queue_remaining": 0,
+        "torch": "2.7.0+cu128"
+      },
+      "error_replies": {
+        "short_state": "ValueError: observation_state must be a list of 14 numbers",
+        "nan_state": "ValueError: observation_state contains NaN/inf",
+        "zero_env_state": "ValueError: observation_environment_state differs from the training constant [-0.13986900448799133, 0.4301289916038513, ",
+        "unknown_cmd": "ValueError: unknown cmd 'fly' (expected health / reset / step / predict_chunk)"
+      },
+      "errors_all_rejected": true,
+      "policy_step_after_errors": 0,
+      "reset_reply": {
+        "ok": true,
+        "policy_step": 0
+      },
+      "steps": 120,
+      "tcp_vs_inprocess_max_abs_err": 0.0,
+      "tcp_reset_repeat_max_abs_diff": 0.0,
+      "new_inference_steps": [
+        0,
+        100
+      ],
+      "policy_step_sequence_ok": true,
+      "predict_chunk_shape": [
+        100,
+        14
+      ],
+      "predict_chunk_executed_indices": [
+        0,
+        100
+      ],
+      "reply_fields": [
+        "action",
+        "inference_ms",
+        "new_inference",
+        "ok",
+        "policy_step",
+        "queue_remaining"
+      ],
+      "example_step_reply": {
+        "ok": true,
+        "action": [
+          -0.08067727088928223,
+          -0.8298263549804688,
+          -0.3528226613998413,
+          "..."
+        ],
+        "new_inference": true,
+        "policy_step": 0,
+        "inference_ms": 8.714731999134528,
+        "queue_remaining": 99
+      },
+      "pass": true,
+      "server_log_head": [
+        "[server] act ready on 127.0.0.1:49159  device=cuda  first_inference_ms=152.0  warm_inference_ms=1.3  startup_s=0.2  reset_seed=2026",
+        "[server] client connected 127.0.0.1:43802",
+        "[server] client disconnected 127.0.0.1:43802"
+      ]
+    },
+    "diffusion": {
+      "policy": "diffusion",
+      "startup_s": 2.0017290115356445,
+      "health": {
+        "ok": true,
+        "protocol": "omx-policy-tcp/1",
+        "policy": "diffusion",
+        "runtime": "standalone",
+        "uses_lerobot": false,
+        "obs_dim": 20,
+        "state_dim": 14,
+        "env_state_dim": 6,
+        "action_dim": 14,
+        "n_obs_steps": 2,
+        "horizon": 16,
+        "n_action_steps": 8,
+        "scheduler": "DDIM",
+        "inference_steps": 10,
+        "device": "cuda",
+        "numerics": "pytorch-default",
+        "cudnn_allow_tf32": true,
+        "matmul_allow_tf32": false,
+        "policy_step": 0,
+        "queue_remaining": 0,
+        "seed": 2026,
+        "torch": "2.7.0+cu128"
+      },
+      "error_replies": {
+        "short_state": "ValueError: observation_state must be a list of 14 numbers",
+        "nan_state": "ValueError: observation_state contains NaN/inf",
+        "zero_env_state": "ValueError: observation_environment_state differs from the training constant [-0.13986900448799133, 0.4301289916038513, ",
+        "unknown_cmd": "ValueError: unknown cmd 'fly' (expected health / reset / step / predict_chunk)"
+      },
+      "errors_all_rejected": true,
+      "policy_step_after_errors": 0,
+      "reset_reply": {
+        "ok": true,
+        "policy_step": 0
+      },
+      "steps": 120,
+      "tcp_vs_inprocess_max_abs_err": 0.0,
+      "tcp_reset_repeat_max_abs_diff": 0.0,
+      "new_inference_steps": [
+        0,
+        8,
+        16,
+        24,
+        32,
+        40,
+        48,
+        56,
+        64,
+        72,
+        80,
+        88,
+        96,
+        104,
+        112
+      ],
+      "policy_step_sequence_ok": true,
+      "predict_chunk_shape": [
+        16,
+        14
+      ],
+      "predict_chunk_executed_indices": [
+        1,
+        9
+      ],
+      "reply_fields": [
+        "action",
+        "inference_ms",
+        "new_inference",
+        "ok",
+        "policy_step",
+        "queue_remaining"
+      ],
+      "example_step_reply": {
+        "ok": true,
+        "action": [
+          0.1956017017364502,
+          -0.5380053520202637,
+          -0.3941326141357422,
+          "..."
+        ],
+        "new_inference": true,
+        "policy_step": 0,
+        "inference_ms": 40.197416999944835,
+        "queue_remaining": 7
+      },
+      "pass": true,
+      "server_log_head": [
+        "[server] diffusion ready on 127.0.0.1:35849  device=cuda  first_inference_ms=334.6  warm_inference_ms=27.2  startup_s=0.4  reset_seed=2026",
+        "[server] client connected 127.0.0.1:55568",
+        "[server] client disconnected 127.0.0.1:55568"
+      ]
+    },
+    "pass": true
+  },
+  "benchmarks": [
+    {
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "results": [
+        {
+          "policy": "act",
+          "device": "cuda",
+          "numerics": "pytorch-default",
+          "torch": "2.7.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 5070 Ti",
+          "model_load_s": 0.23471411299942702,
+          "first_inference_ms": 151.3054179995379,
+          "chunk_inference_ms": {
+            "n": 300,
+            "mean": 1.2426334433439479,
+            "p50": 1.226825499543338,
+            "p95": 1.357536049454211,
+            "p99": 1.4870285397773837,
+            "max": 1.6718959996069316
+          },
+          "step_with_inference_ms": {
+            "n": 6,
+            "mean": 1.332180167385862,
+            "p50": 1.3161025008230354,
+            "p95": 1.428844251222472,
+            "p99": 1.4530712513987964,
+            "max": 1.4591280014428776
+          },
+          "step_queue_pop_ms": {
+            "n": 594,
+            "mean": 0.019549765999760927,
+            "p50": 0.019156500457029324,
+            "p95": 0.021022650525992507,
+            "p99": 0.02931950091806357,
+            "max": 0.04949300091539044
+          },
+          "actions_per_inference": 100,
+          "budget_ms_per_chunk": 2000.0,
+          "torch_peak_allocated_mb": 98.48291015625,
+          "torch_peak_reserved_mb": 110.0,
+          "nvidia_smi_process_mb": 378
+        },
+        {
+          "policy": "diffusion",
+          "device": "cuda",
+          "numerics": "pytorch-default",
+          "torch": "2.7.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 5070 Ti",
+          "model_load_s": 0.4014439800012042,
+          "first_inference_ms": 359.72519399911107,
+          "chunk_inference_ms": {
+            "n": 300,
+            "mean": 27.561617203318747,
+            "p50": 27.282795500468637,
+            "p95": 28.647728400665073,
+            "p99": 29.20414076023007,
+            "max": 30.55245100040338
+          },
+          "step_with_inference_ms": {
+            "n": 6,
+            "mean": 27.765593833464663,
+            "p50": 27.473132000523037,
+            "p95": 28.731495750434988,
+            "p99": 28.96679195055185,
+            "max": 29.025616000581067
+          },
+          "step_queue_pop_ms": {
+            "n": 42,
+            "mean": 0.1398321427196996,
+            "p50": 0.12848450023739133,
+            "p95": 0.19358039908183847,
+            "p99": 0.28651550017457283,
+            "max": 0.3463550001470139
+          },
+          "actions_per_inference": 8,
+          "budget_ms_per_chunk": 160.0,
+          "torch_peak_allocated_mb": 285.1064453125,
+          "torch_peak_reserved_mb": 328.0,
+          "nvidia_smi_process_mb": 604
+        },
+        {
+          "policy": "diffusion",
+          "device": "cuda",
+          "numerics": "strict-fp32",
+          "torch": "2.7.0+cu128",
+          "gpu": "NVIDIA GeForce RTX 5070 Ti",
+          "model_load_s": 0.43934537899986026,
+          "first_inference_ms": 415.18119700049283,
+          "chunk_inference_ms": {
+            "n": 300,
+            "mean": 69.80187584325904,
+            "p50": 69.44099500015,
+            "p95": 72.94408269981432,
+            "p99": 73.4906626999691,
+            "max": 73.94559099884646
+          },
+          "step_with_inference_ms": {
+            "n": 6,
+            "mean": 72.13197516678822,
+            "p50": 72.72691050002322,
+            "p95": 74.07921175035881,
+            "p99": 74.26183835050324,
+            "max": 74.30749500053935
+          },
+          "step_queue_pop_ms": {
+            "n": 42,
+            "mean": 0.14568802388177055,
+            "p50": 0.1343789999737055,
+            "p95": 0.22921700074221005,
+            "p99": 0.24489241068295078,
+            "max": 0.2551420002419036
+          },
+          "actions_per_inference": 8,
+          "budget_ms_per_chunk": 160.0,
+          "torch_peak_allocated_mb": 397.4384765625,
+          "torch_peak_reserved_mb": 534.0,
+          "nvidia_smi_process_mb": 810
+        },
+        {
+          "policy": "act",
+          "device": "cpu",
+          "numerics": "pytorch-default",
+          "torch": "2.7.0+cu128",
+          "gpu": null,
+          "model_load_s": 0.09981097799936833,
+          "first_inference_ms": 11.858695999762858,
+          "chunk_inference_ms": {
+            "n": 50,
+            "mean": 9.683165079950413,
+            "p50": 9.673935000137135,
+            "p95": 9.817348650358326,
+            "p99": 9.823255210212665,
+            "max": 9.823730999414693
+          },
+          "step_with_inference_ms": {
+            "n": 6,
+            "mean": 10.005253833393605,
+            "p50": 9.986975000174425,
+            "p95": 10.13081524934023,
+            "p99": 10.151282249262294,
+            "max": 10.15639899924281
+          },
+          "step_queue_pop_ms": {
+            "n": 594,
+            "mean": 0.0273367929737476,
+            "p50": 0.026941499527310953,
+            "p95": 0.028907050364068713,
+            "p99": 0.0344702694565061,
+            "max": 0.05299400072544813
+          },
+          "actions_per_inference": 100,
+          "budget_ms_per_chunk": 2000.0
+        },
+        {
+          "policy": "diffusion",
+          "device": "cpu",
+          "numerics": "pytorch-default",
+          "torch": "2.7.0+cu128",
+          "gpu": null,
+          "model_load_s": 0.2845190879997972,
+          "first_inference_ms": 432.11295299988706,
+          "chunk_inference_ms": {
+            "n": 5,
+            "mean": 382.87475619981706,
+            "p50": 383.22574099947815,
+            "p95": 384.606330999668,
+            "p99": 384.781911799364,
+            "max": 384.82580699928803
+          },
+          "step_with_inference_ms": {
+            "n": 6,
+            "mean": 387.6496490001955,
+            "p50": 381.9402320004883,
+            "p95": 407.8814304998559,
+            "p99": 410.4652172995884,
+            "max": 411.1111639995215
+          },
+          "step_queue_pop_ms": {
+            "n": 42,
+            "mean": 0.05486450005437724,
+            "p50": 0.04917499973089434,
+            "p95": 0.08594050041210721,
+            "p99": 0.09847814942986584,
+            "max": 0.10285899952577893
+          },
+          "actions_per_inference": 8,
+          "budget_ms_per_chunk": 160.0
+        }
+      ]
+    }
+  ]
+}

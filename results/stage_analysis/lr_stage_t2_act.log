@@ -1,0 +1,2498 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/user/IsaacLab51/apps/isaaclab.python.headless.kit
+Loading user config located at: '/home/user/anaconda3/envs/isaaclab51/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/user/anaconda3/envs/isaaclab51/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261103_110447.log
+2026-11-03T02:04:47Z [61ms] [Warning] [carb.omniclient.plugin]  Main: core: Ignoring proxy 'localhost:8891' from omniverse.toml. This is a stale configuration from omniverse cache v1. Please remove this from your omniverse.toml.
+2026-11-03T02:04:47Z [81ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-11-03T02:04:48Z [479ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-03T02:04:48Z [487ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.178.04    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070 Ti       | Yes: 0 |     | 16549   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2c05      | 760357e3.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 6.8.0-138-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101004 (1.21.1.4)
+| Processor: 13th Gen Intel(R) Core(TM) i5-13400F
+| Bare Metal Cores: 10 | Bare Metal Logical Cores: 20
+| Available Cores:  16 
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 64135 | Free Memory: 55181
+| Total Page/Swap (MB): 2047 | Free Page/Swap: 170
+|---------------------------------------------------------------------------------------------|
+2026-11-03T02:05:05Z [17,502ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-11-03T02:05:05Z [17,511ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+[INFO]: Parsing configuration from: <function make_env_cfg_play at 0x73418488db20>
+2026-11-03T02:05:05Z [17,734ms] [Warning] [isaaclab.envs.manager_based_env] Seed not set for the environment. The environment creation may not be deterministic.
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-11-03_11-05-05.log[0m
+[36m======================================================================================[0m
+
+[33m11:05:05 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : None
+	Physics step-size     : 0.01
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 1.049180 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 3.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+[INFO]: Time taken for simulation start : 0.485306 seconds
+[INFO] Command Manager:  <CommandManager> contains 2 active terms.
++-----------------------------------------------+
+|              Active Command Terms             |
++-------+------------------+--------------------+
+| Index | Name             |        Type        |
++-------+------------------+--------------------+
+|   0   | yellow_cube_pose | UniformPoseCommand |
+|   1   | green_cube_pose  | UniformPoseCommand |
++-------+------------------+--------------------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | reset_all                    |
+|   1    | reset_yellow_cube_position   |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++--------------------------------------+
+|   Active Action Terms (shape: 14)    |
++-------+------------------+-----------+
+| Index | Name             | Dimension |
++-------+------------------+-----------+
+|   0   | left_arm_action  |         7 |
+|   1   | right_arm_action |         7 |
++-------+------------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++---------------------------------------------------+
+|    Active Observation Terms in Group: 'policy'    |
++-------+-----------------------------------+-------+
+| Index | Name                              | Shape |
++-------+-----------------------------------+-------+
+|   0   | left_joint_pos                    |  (7,) |
+|   1   | right_joint_pos                   |  (7,) |
+|   2   | left_joint_vel                    |  (7,) |
+|   3   | right_joint_vel                   |  (7,) |
+|   4   | yellow_cube_position_left_root    |  (3,) |
+|   5   | yellow_target_position            |  (7,) |
+|   6   | green_target_position             |  (7,) |
+|   7   | actions                           | (14,) |
+|   8   | handover_cube_position_right_root |  (3,) |
+|   9   | left_pose_at_release              |  (5,) |
++-------+-----------------------------------+-------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 1 active terms.
++----------------------------------+
+|     Active Termination Terms     |
++-------+---------------+----------+
+| Index | Name          | Time Out |
++-------+---------------+----------+
+|   0   | cube_dropping |  False   |
++-------+---------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 6 active terms.
++---------------------------------------------+
+|             Active Reward Terms             |
++-------+---------------------------+---------+
+| Index | Name                      |  Weight |
++-------+---------------------------+---------+
+|   0   | left_reaching_yellow_cube |     0.6 |
+|   1   | yellow_cube_lifted        |     8.0 |
+|   2   | yellow_cube_goal_tracking |    10.0 |
+|   3   | action_rate               | -0.0001 |
+|   4   | left_joint_vel            | -0.0001 |
+|   5   | right_joint_vel           | -0.0001 |
++-------+---------------------------+---------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 3 active terms.
++---------------------------+
+|  Active Curriculum Terms  |
++--------+------------------+
+| Index  | Name             |
++--------+------------------+
+|   0    | action_rate      |
+|   1    | left_joint_vel   |
+|   2    | right_joint_vel  |
++--------+------------------+
+
+[INFO]: Completed setting up the environment...
+[INFO] policy server: type=act n_obs_steps=1 n_action_steps=100 temporal_ensemble_coeff=None scheduler=None inference_steps=None
+[INFO] num_envs=1 num_rollouts=250 cube_xy_range=±1.0mm obs_noise=±0.0 ticks (±0.00000 rad)
+2026-11-03T02:05:08Z [20,358ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/body_pose_01.
+2026-11-03T02:05:08Z [20,358ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/goal_pose.
+2026-11-03T02:05:08Z [20,358ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/body_pose.
+2026-11-03T02:05:08Z [20,358ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/goal_pose_01.
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 0: True  cube0=(-0.14051,0.43041)
+[INFO] batch 1/250: 1/1 성공 (12s), 누적 1/1
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 1: False  cube0=(-0.13993,0.42987)
+[INFO] batch 2/250: 0/1 성공 (18s), 누적 1/2
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=535
+[INFO] Trial 2: True  cube0=(-0.14016,0.43071)
+[INFO] batch 3/250: 1/1 성공 (13s), 누적 2/3
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 3: False  cube0=(-0.13906,0.42948)
+[INFO] batch 4/250: 0/1 성공 (19s), 누적 2/4
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 4: True  cube0=(-0.13956,0.42973)
+[INFO] batch 5/250: 1/1 성공 (12s), 누적 3/5
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 5: True  cube0=(-0.13893,0.43097)
+[INFO] batch 6/250: 1/1 성공 (12s), 누적 4/6
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 6: False  cube0=(-0.13960,0.43063)
+[INFO] batch 7/250: 0/1 성공 (17s), 누적 4/7
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 7: True  cube0=(-0.13984,0.43078)
+[INFO] batch 8/250: 1/1 성공 (12s), 누적 5/8
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 8: True  cube0=(-0.13997,0.42981)
+[INFO] batch 9/250: 1/1 성공 (12s), 누적 6/9
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 9: False  cube0=(-0.14031,0.42958)
+[INFO] batch 10/250: 0/1 성공 (17s), 누적 6/10
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 10: False  cube0=(-0.13982,0.42999)
+[INFO] batch 11/250: 0/1 성공 (17s), 누적 6/11
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 11: True  cube0=(-0.13954,0.42915)
+[INFO] batch 12/250: 1/1 성공 (12s), 누적 7/12
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 12: False  cube0=(-0.13997,0.42986)
+[INFO] batch 13/250: 0/1 성공 (17s), 누적 7/13
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 13: False  cube0=(-0.14048,0.43032)
+[INFO] batch 14/250: 0/1 성공 (18s), 누적 7/14
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 14: True  cube0=(-0.14000,0.42973)
+[INFO] batch 15/250: 1/1 성공 (12s), 누적 8/15
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 15: False  cube0=(-0.14045,0.43088)
+[INFO] batch 16/250: 0/1 성공 (18s), 누적 8/16
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 16: True  cube0=(-0.13927,0.43034)
+[INFO] batch 17/250: 1/1 성공 (12s), 누적 9/17
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 17: True  cube0=(-0.14018,0.43102)
+[INFO] batch 18/250: 1/1 성공 (11s), 누적 10/18
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 18: True  cube0=(-0.13974,0.42999)
+[INFO] batch 19/250: 1/1 성공 (12s), 누적 11/19
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 19: True  cube0=(-0.13907,0.42977)
+[INFO] batch 20/250: 1/1 성공 (12s), 누적 12/20
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 20: False  cube0=(-0.13948,0.42976)
+[INFO] batch 21/250: 0/1 성공 (17s), 누적 12/21
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 21: False  cube0=(-0.14035,0.43053)
+[INFO] batch 22/250: 0/1 성공 (17s), 누적 12/22
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 22: True  cube0=(-0.14041,0.43012)
+[INFO] batch 23/250: 1/1 성공 (12s), 누적 13/23
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 23: True  cube0=(-0.13971,0.42951)
+[INFO] batch 24/250: 1/1 성공 (12s), 누적 14/24
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 24: False  cube0=(-0.13941,0.43023)
+[INFO] batch 25/250: 0/1 성공 (17s), 누적 14/25
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=526
+[INFO] Trial 25: True  cube0=(-0.13963,0.42987)
+[INFO] batch 26/250: 1/1 성공 (12s), 누적 15/26
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 26: True  cube0=(-0.14003,0.43012)
+[INFO] batch 27/250: 1/1 성공 (12s), 누적 16/27
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 27: True  cube0=(-0.13993,0.43048)
+[INFO] batch 28/250: 1/1 성공 (12s), 누적 17/28
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 28: False  cube0=(-0.13971,0.42996)
+[INFO] batch 29/250: 0/1 성공 (17s), 누적 17/29
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 29: True  cube0=(-0.14087,0.43072)
+[INFO] batch 30/250: 1/1 성공 (12s), 누적 18/30
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 30: True  cube0=(-0.13983,0.42978)
+[INFO] batch 31/250: 1/1 성공 (11s), 누적 19/31
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 31: True  cube0=(-0.13987,0.42932)
+[INFO] batch 32/250: 1/1 성공 (12s), 누적 20/32
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 32: True  cube0=(-0.13906,0.43111)
+[INFO] batch 33/250: 1/1 성공 (12s), 누적 21/33
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 33: True  cube0=(-0.14075,0.42985)
+[INFO] batch 34/250: 1/1 성공 (12s), 누적 22/34
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 34: False  cube0=(-0.13941,0.42976)
+[INFO] batch 35/250: 0/1 성공 (18s), 누적 22/35
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 35: True  cube0=(-0.13973,0.42996)
+[INFO] batch 36/250: 1/1 성공 (12s), 누적 23/36
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 36: True  cube0=(-0.13932,0.43105)
+[INFO] batch 37/250: 1/1 성공 (12s), 누적 24/37
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 37: False  cube0=(-0.13909,0.43037)
+[INFO] batch 38/250: 0/1 성공 (17s), 누적 24/38
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 38: True  cube0=(-0.14055,0.43102)
+[INFO] batch 39/250: 1/1 성공 (12s), 누적 25/39
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 39: True  cube0=(-0.14082,0.42972)
+[INFO] batch 40/250: 1/1 성공 (12s), 누적 26/40
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 40: False  cube0=(-0.14031,0.43047)
+[INFO] batch 41/250: 0/1 성공 (17s), 누적 26/41
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=508
+[INFO] Trial 41: True  cube0=(-0.13989,0.42931)
+[INFO] batch 42/250: 1/1 성공 (11s), 누적 27/42
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 42: False  cube0=(-0.14084,0.43034)
+[INFO] batch 43/250: 0/1 성공 (18s), 누적 27/43
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 43: True  cube0=(-0.13989,0.43033)
+[INFO] batch 44/250: 1/1 성공 (12s), 누적 28/44
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 44: True  cube0=(-0.13974,0.43091)
+[INFO] batch 45/250: 1/1 성공 (12s), 누적 29/45
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 45: True  cube0=(-0.13903,0.42951)
+[INFO] batch 46/250: 1/1 성공 (12s), 누적 30/46
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 46: False  cube0=(-0.13898,0.43070)
+[INFO] batch 47/250: 0/1 성공 (17s), 누적 30/47
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 47: True  cube0=(-0.13959,0.43045)
+[INFO] batch 48/250: 1/1 성공 (12s), 누적 31/48
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 48: True  cube0=(-0.13978,0.43096)
+[INFO] batch 49/250: 1/1 성공 (11s), 누적 32/49
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 49: False  cube0=(-0.14040,0.43033)
+[INFO] batch 50/250: 0/1 성공 (17s), 누적 32/50
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 50: False  cube0=(-0.13924,0.42940)
+[INFO] batch 51/250: 0/1 성공 (17s), 누적 32/51
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 51: False  cube0=(-0.13964,0.42993)
+[INFO] batch 52/250: 0/1 성공 (18s), 누적 32/52
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 52: True  cube0=(-0.13934,0.42926)
+[INFO] batch 53/250: 1/1 성공 (12s), 누적 33/53
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 53: True  cube0=(-0.13966,0.43084)
+[INFO] batch 54/250: 1/1 성공 (12s), 누적 34/54
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 54: False  cube0=(-0.13961,0.42977)
+[INFO] batch 55/250: 0/1 성공 (17s), 누적 34/55
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 55: True  cube0=(-0.13956,0.42981)
+[INFO] batch 56/250: 1/1 성공 (12s), 누적 35/56
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 56: True  cube0=(-0.13953,0.42939)
+[INFO] batch 57/250: 1/1 성공 (13s), 누적 36/57
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=208
+[INFO] Trial 57: False  cube0=(-0.14031,0.42919)
+[INFO] batch 58/250: 0/1 성공 (5s), 누적 36/58
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 58: False  cube0=(-0.14070,0.43024)
+[INFO] batch 59/250: 0/1 성공 (17s), 누적 36/59
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 59: False  cube0=(-0.14041,0.43016)
+[INFO] batch 60/250: 0/1 성공 (17s), 누적 36/60
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 60: True  cube0=(-0.13955,0.43089)
+[INFO] batch 61/250: 1/1 성공 (12s), 누적 37/61
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 61: True  cube0=(-0.14016,0.42977)
+[INFO] batch 62/250: 1/1 성공 (12s), 누적 38/62
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 62: False  cube0=(-0.14024,0.42936)
+[INFO] batch 63/250: 0/1 성공 (18s), 누적 38/63
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 63: True  cube0=(-0.13954,0.43077)
+[INFO] batch 64/250: 1/1 성공 (12s), 누적 39/64
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 64: True  cube0=(-0.13992,0.43025)
+[INFO] batch 65/250: 1/1 성공 (12s), 누적 40/65
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 65: True  cube0=(-0.13895,0.43053)
+[INFO] batch 66/250: 1/1 성공 (12s), 누적 41/66
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 66: False  cube0=(-0.13938,0.43091)
+[INFO] batch 67/250: 0/1 성공 (18s), 누적 41/67
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 67: True  cube0=(-0.14044,0.43043)
+[INFO] batch 68/250: 1/1 성공 (12s), 누적 42/68
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 68: False  cube0=(-0.13943,0.43081)
+[INFO] batch 69/250: 0/1 성공 (17s), 누적 42/69
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 69: False  cube0=(-0.14018,0.43051)
+[INFO] batch 70/250: 0/1 성공 (17s), 누적 42/70
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 70: True  cube0=(-0.13966,0.42995)
+[INFO] batch 71/250: 1/1 성공 (12s), 누적 43/71
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=522
+[INFO] Trial 71: True  cube0=(-0.14067,0.42984)
+[INFO] batch 72/250: 1/1 성공 (12s), 누적 44/72
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 72: False  cube0=(-0.13894,0.42956)
+[INFO] batch 73/250: 0/1 성공 (17s), 누적 44/73
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 73: False  cube0=(-0.14064,0.42986)
+[INFO] batch 74/250: 0/1 성공 (17s), 누적 44/74
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 74: False  cube0=(-0.14067,0.42966)
+[INFO] batch 75/250: 0/1 성공 (18s), 누적 44/75
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 75: False  cube0=(-0.13904,0.42977)
+[INFO] batch 76/250: 0/1 성공 (17s), 누적 44/76
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 76: False  cube0=(-0.13970,0.42961)
+[INFO] batch 77/250: 0/1 성공 (18s), 누적 44/77
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 77: False  cube0=(-0.13953,0.42938)
+[INFO] batch 78/250: 0/1 성공 (17s), 누적 44/78
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 78: True  cube0=(-0.13929,0.42998)
+[INFO] batch 79/250: 1/1 성공 (12s), 누적 45/79
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 79: True  cube0=(-0.14050,0.43065)
+[INFO] batch 80/250: 1/1 성공 (12s), 누적 46/80
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 80: True  cube0=(-0.13976,0.43001)
+[INFO] batch 81/250: 1/1 성공 (12s), 누적 47/81
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 81: True  cube0=(-0.14039,0.43069)
+[INFO] batch 82/250: 1/1 성공 (12s), 누적 48/82
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 82: True  cube0=(-0.14014,0.42922)
+[INFO] batch 83/250: 1/1 성공 (12s), 누적 49/83
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 83: True  cube0=(-0.13894,0.42919)
+[INFO] batch 84/250: 1/1 성공 (12s), 누적 50/84
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=512
+[INFO] Trial 84: True  cube0=(-0.14063,0.43006)
+[INFO] batch 85/250: 1/1 성공 (12s), 누적 51/85
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=526
+[INFO] Trial 85: True  cube0=(-0.14045,0.42980)
+[INFO] batch 86/250: 1/1 성공 (12s), 누적 52/86
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 86: False  cube0=(-0.13973,0.43104)
+[INFO] batch 87/250: 0/1 성공 (17s), 누적 52/87
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 87: False  cube0=(-0.13900,0.42928)
+[INFO] batch 88/250: 0/1 성공 (17s), 누적 52/88
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 88: True  cube0=(-0.13916,0.42946)
+[INFO] batch 89/250: 1/1 성공 (11s), 누적 53/89
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 89: False  cube0=(-0.13925,0.42972)
+[INFO] batch 90/250: 0/1 성공 (17s), 누적 53/90
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 90: False  cube0=(-0.13943,0.43057)
+[INFO] batch 91/250: 0/1 성공 (17s), 누적 53/91
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 91: True  cube0=(-0.13917,0.43109)
+[INFO] batch 92/250: 1/1 성공 (12s), 누적 54/92
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=511
+[INFO] Trial 92: True  cube0=(-0.14032,0.43039)
+[INFO] batch 93/250: 1/1 성공 (11s), 누적 55/93
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 93: False  cube0=(-0.13939,0.42929)
+[INFO] batch 94/250: 0/1 성공 (17s), 누적 55/94
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 94: True  cube0=(-0.13954,0.42977)
+[INFO] batch 95/250: 1/1 성공 (12s), 누적 56/95
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=509
+[INFO] Trial 95: True  cube0=(-0.14055,0.43023)
+[INFO] batch 96/250: 1/1 성공 (11s), 누적 57/96
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 96: False  cube0=(-0.13995,0.43028)
+[INFO] batch 97/250: 0/1 성공 (18s), 누적 57/97
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 97: True  cube0=(-0.13958,0.43013)
+[INFO] batch 98/250: 1/1 성공 (12s), 누적 58/98
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 98: True  cube0=(-0.13906,0.42948)
+[INFO] batch 99/250: 1/1 성공 (12s), 누적 59/99
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 99: True  cube0=(-0.14029,0.42984)
+[INFO] batch 100/250: 1/1 성공 (12s), 누적 60/100
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 100: False  cube0=(-0.13932,0.43043)
+[INFO] batch 101/250: 0/1 성공 (17s), 누적 60/101
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 101: True  cube0=(-0.14046,0.43062)
+[INFO] batch 102/250: 1/1 성공 (12s), 누적 61/102
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 102: True  cube0=(-0.13933,0.43067)
+[INFO] batch 103/250: 1/1 성공 (12s), 누적 62/103
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=526
+[INFO] Trial 103: True  cube0=(-0.14071,0.42955)
+[INFO] batch 104/250: 1/1 성공 (12s), 누적 63/104
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 104: True  cube0=(-0.13908,0.43089)
+[INFO] batch 105/250: 1/1 성공 (12s), 누적 64/105
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 105: True  cube0=(-0.14046,0.43023)
+[INFO] batch 106/250: 1/1 성공 (12s), 누적 65/106
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 106: False  cube0=(-0.14034,0.42996)
+[INFO] batch 107/250: 0/1 성공 (17s), 누적 65/107
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 107: True  cube0=(-0.14083,0.42969)
+[INFO] batch 108/250: 1/1 성공 (12s), 누적 66/108
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 108: True  cube0=(-0.14033,0.43097)
+[INFO] batch 109/250: 1/1 성공 (12s), 누적 67/109
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 109: True  cube0=(-0.13969,0.42948)
+[INFO] batch 110/250: 1/1 성공 (12s), 누적 68/110
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 110: True  cube0=(-0.14001,0.43011)
+[INFO] batch 111/250: 1/1 성공 (12s), 누적 69/111
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 111: True  cube0=(-0.13959,0.43019)
+[INFO] batch 112/250: 1/1 성공 (12s), 누적 70/112
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=511
+[INFO] Trial 112: True  cube0=(-0.14003,0.42975)
+[INFO] batch 113/250: 1/1 성공 (12s), 누적 71/113
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 113: False  cube0=(-0.13972,0.43108)
+[INFO] batch 114/250: 0/1 성공 (17s), 누적 71/114
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=512
+[INFO] Trial 114: True  cube0=(-0.13976,0.43090)
+[INFO] batch 115/250: 1/1 성공 (11s), 누적 72/115
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 115: True  cube0=(-0.14084,0.42954)
+[INFO] batch 116/250: 1/1 성공 (12s), 누적 73/116
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 116: False  cube0=(-0.13914,0.43027)
+[INFO] batch 117/250: 0/1 성공 (18s), 누적 73/117
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 117: False  cube0=(-0.13989,0.42987)
+[INFO] batch 118/250: 0/1 성공 (18s), 누적 73/118
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 118: False  cube0=(-0.14028,0.43049)
+[INFO] batch 119/250: 0/1 성공 (18s), 누적 73/119
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 119: False  cube0=(-0.14014,0.43000)
+[INFO] batch 120/250: 0/1 성공 (17s), 누적 73/120
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 120: True  cube0=(-0.13932,0.43102)
+[INFO] batch 121/250: 1/1 성공 (12s), 누적 74/121
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 121: True  cube0=(-0.13888,0.43010)
+[INFO] batch 122/250: 1/1 성공 (12s), 누적 75/122
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 122: False  cube0=(-0.14059,0.42918)
+[INFO] batch 123/250: 0/1 성공 (18s), 누적 75/123
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 123: False  cube0=(-0.13988,0.42928)
+[INFO] batch 124/250: 0/1 성공 (18s), 누적 75/124
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 124: False  cube0=(-0.14063,0.42960)
+[INFO] batch 125/250: 0/1 성공 (17s), 누적 75/125
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 125: False  cube0=(-0.13888,0.42945)
+[INFO] batch 126/250: 0/1 성공 (18s), 누적 75/126
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 126: False  cube0=(-0.14065,0.43096)
+[INFO] batch 127/250: 0/1 성공 (17s), 누적 75/127
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 127: False  cube0=(-0.13962,0.43061)
+[INFO] batch 128/250: 0/1 성공 (17s), 누적 75/128
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 128: True  cube0=(-0.14016,0.43100)
+[INFO] batch 129/250: 1/1 성공 (12s), 누적 76/129
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 129: True  cube0=(-0.13892,0.43025)
+[INFO] batch 130/250: 1/1 성공 (12s), 누적 77/130
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=522
+[INFO] Trial 130: True  cube0=(-0.13890,0.43014)
+[INFO] batch 131/250: 1/1 성공 (12s), 누적 78/131
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 131: True  cube0=(-0.13999,0.43070)
+[INFO] batch 132/250: 1/1 성공 (12s), 누적 79/132
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 132: False  cube0=(-0.13958,0.42953)
+[INFO] batch 133/250: 0/1 성공 (17s), 누적 79/133
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 133: False  cube0=(-0.13984,0.42916)
+[INFO] batch 134/250: 0/1 성공 (18s), 누적 79/134
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 134: True  cube0=(-0.13912,0.43021)
+[INFO] batch 135/250: 1/1 성공 (12s), 누적 80/135
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=523
+[INFO] Trial 135: True  cube0=(-0.14078,0.43100)
+[INFO] batch 136/250: 1/1 성공 (12s), 누적 81/136
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 136: True  cube0=(-0.13887,0.43060)
+[INFO] batch 137/250: 1/1 성공 (12s), 누적 82/137
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=512
+[INFO] Trial 137: True  cube0=(-0.14001,0.43031)
+[INFO] batch 138/250: 1/1 성공 (12s), 누적 83/138
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 138: True  cube0=(-0.14085,0.42935)
+[INFO] batch 139/250: 1/1 성공 (12s), 누적 84/139
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 139: True  cube0=(-0.14021,0.42995)
+[INFO] batch 140/250: 1/1 성공 (12s), 누적 85/140
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 140: False  cube0=(-0.13936,0.42947)
+[INFO] batch 141/250: 0/1 성공 (17s), 누적 85/141
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=517
+[INFO] Trial 141: True  cube0=(-0.14064,0.43052)
+[INFO] batch 142/250: 1/1 성공 (11s), 누적 86/142
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 142: True  cube0=(-0.13909,0.43089)
+[INFO] batch 143/250: 1/1 성공 (11s), 누적 87/143
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 143: True  cube0=(-0.13938,0.43110)
+[INFO] batch 144/250: 1/1 성공 (12s), 누적 88/144
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 144: False  cube0=(-0.13982,0.43068)
+[INFO] batch 145/250: 0/1 성공 (17s), 누적 88/145
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 145: False  cube0=(-0.14003,0.42984)
+[INFO] batch 146/250: 0/1 성공 (18s), 누적 88/146
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 146: True  cube0=(-0.13905,0.42999)
+[INFO] batch 147/250: 1/1 성공 (12s), 누적 89/147
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 147: False  cube0=(-0.13938,0.43012)
+[INFO] batch 148/250: 0/1 성공 (17s), 누적 89/148
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 148: False  cube0=(-0.14064,0.42938)
+[INFO] batch 149/250: 0/1 성공 (18s), 누적 89/149
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 149: True  cube0=(-0.13985,0.43054)
+[INFO] batch 150/250: 1/1 성공 (12s), 누적 90/150
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 150: False  cube0=(-0.13938,0.42980)
+[INFO] batch 151/250: 0/1 성공 (18s), 누적 90/151
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 151: False  cube0=(-0.14085,0.43020)
+[INFO] batch 152/250: 0/1 성공 (17s), 누적 90/152
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 152: True  cube0=(-0.14049,0.42977)
+[INFO] batch 153/250: 1/1 성공 (12s), 누적 91/153
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 153: True  cube0=(-0.13974,0.42991)
+[INFO] batch 154/250: 1/1 성공 (12s), 누적 92/154
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 154: True  cube0=(-0.13995,0.42923)
+[INFO] batch 155/250: 1/1 성공 (12s), 누적 93/155
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=511
+[INFO] Trial 155: True  cube0=(-0.14050,0.43081)
+[INFO] batch 156/250: 1/1 성공 (12s), 누적 94/156
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 156: True  cube0=(-0.13985,0.43090)
+[INFO] batch 157/250: 1/1 성공 (12s), 누적 95/157
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 157: False  cube0=(-0.13915,0.42952)
+[INFO] batch 158/250: 0/1 성공 (17s), 누적 95/158
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 158: True  cube0=(-0.14007,0.43018)
+[INFO] batch 159/250: 1/1 성공 (12s), 누적 96/159
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 159: True  cube0=(-0.14067,0.42930)
+[INFO] batch 160/250: 1/1 성공 (12s), 누적 97/160
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=508
+[INFO] Trial 160: True  cube0=(-0.13919,0.43078)
+[INFO] batch 161/250: 1/1 성공 (11s), 누적 98/161
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 161: True  cube0=(-0.14010,0.43054)
+[INFO] batch 162/250: 1/1 성공 (12s), 누적 99/162
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 162: False  cube0=(-0.13983,0.43062)
+[INFO] batch 163/250: 0/1 성공 (17s), 누적 99/163
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=526
+[INFO] Trial 163: True  cube0=(-0.14024,0.43008)
+[INFO] batch 164/250: 1/1 성공 (12s), 누적 100/164
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 164: False  cube0=(-0.13908,0.43076)
+[INFO] batch 165/250: 0/1 성공 (17s), 누적 100/165
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 165: True  cube0=(-0.14025,0.43089)
+[INFO] batch 166/250: 1/1 성공 (12s), 누적 101/166
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 166: True  cube0=(-0.14007,0.43049)
+[INFO] batch 167/250: 1/1 성공 (12s), 누적 102/167
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 167: True  cube0=(-0.13945,0.42993)
+[INFO] batch 168/250: 1/1 성공 (12s), 누적 103/168
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 168: True  cube0=(-0.13921,0.43006)
+[INFO] batch 169/250: 1/1 성공 (12s), 누적 104/169
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 169: True  cube0=(-0.13895,0.43100)
+[INFO] batch 170/250: 1/1 성공 (11s), 누적 105/170
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 170: True  cube0=(-0.13907,0.43095)
+[INFO] batch 171/250: 1/1 성공 (12s), 누적 106/171
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 171: True  cube0=(-0.14057,0.43043)
+[INFO] batch 172/250: 1/1 성공 (12s), 누적 107/172
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=466
+[INFO] Trial 172: False  cube0=(-0.13939,0.43019)
+[INFO] batch 173/250: 0/1 성공 (10s), 누적 107/173
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 173: True  cube0=(-0.13981,0.42953)
+[INFO] batch 174/250: 1/1 성공 (12s), 누적 108/174
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 174: False  cube0=(-0.14055,0.43070)
+[INFO] batch 175/250: 0/1 성공 (17s), 누적 108/175
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 175: True  cube0=(-0.14057,0.43059)
+[INFO] batch 176/250: 1/1 성공 (12s), 누적 109/176
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 176: False  cube0=(-0.14071,0.42995)
+[INFO] batch 177/250: 0/1 성공 (17s), 누적 109/177
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 177: False  cube0=(-0.14082,0.43045)
+[INFO] batch 178/250: 0/1 성공 (18s), 누적 109/178
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=505
+[INFO] Trial 178: True  cube0=(-0.14028,0.43006)
+[INFO] batch 179/250: 1/1 성공 (12s), 누적 110/179
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 179: False  cube0=(-0.14030,0.43016)
+[INFO] batch 180/250: 0/1 성공 (17s), 누적 110/180
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 180: True  cube0=(-0.13955,0.42946)
+[INFO] batch 181/250: 1/1 성공 (12s), 누적 111/181
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 181: True  cube0=(-0.13931,0.43069)
+[INFO] batch 182/250: 1/1 성공 (12s), 누적 112/182
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 182: True  cube0=(-0.13898,0.42989)
+[INFO] batch 183/250: 1/1 성공 (12s), 누적 113/183
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 183: True  cube0=(-0.13912,0.42932)
+[INFO] batch 184/250: 1/1 성공 (12s), 누적 114/184
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 184: True  cube0=(-0.13888,0.42955)
+[INFO] batch 185/250: 1/1 성공 (12s), 누적 115/185
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 185: False  cube0=(-0.14012,0.42932)
+[INFO] batch 186/250: 0/1 성공 (18s), 누적 115/186
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 186: False  cube0=(-0.13920,0.43010)
+[INFO] batch 187/250: 0/1 성공 (17s), 누적 115/187
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 187: False  cube0=(-0.13894,0.42942)
+[INFO] batch 188/250: 0/1 성공 (17s), 누적 115/188
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 188: True  cube0=(-0.13909,0.42985)
+[INFO] batch 189/250: 1/1 성공 (12s), 누적 116/189
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 189: False  cube0=(-0.14040,0.43044)
+[INFO] batch 190/250: 0/1 성공 (18s), 누적 116/190
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 190: True  cube0=(-0.14081,0.43018)
+[INFO] batch 191/250: 1/1 성공 (12s), 누적 117/191
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 191: False  cube0=(-0.13992,0.42923)
+[INFO] batch 192/250: 0/1 성공 (17s), 누적 117/192
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 192: False  cube0=(-0.14000,0.42974)
+[INFO] batch 193/250: 0/1 성공 (18s), 누적 117/193
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=522
+[INFO] Trial 193: True  cube0=(-0.14037,0.43099)
+[INFO] batch 194/250: 1/1 성공 (12s), 누적 118/194
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 194: False  cube0=(-0.13967,0.42944)
+[INFO] batch 195/250: 0/1 성공 (18s), 누적 118/195
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 195: False  cube0=(-0.13935,0.42987)
+[INFO] batch 196/250: 0/1 성공 (17s), 누적 118/196
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 196: False  cube0=(-0.13967,0.42989)
+[INFO] batch 197/250: 0/1 성공 (17s), 누적 118/197
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 197: False  cube0=(-0.13959,0.43049)
+[INFO] batch 198/250: 0/1 성공 (17s), 누적 118/198
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 198: True  cube0=(-0.14030,0.43079)
+[INFO] batch 199/250: 1/1 성공 (11s), 누적 119/199
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 199: True  cube0=(-0.13963,0.43034)
+[INFO] batch 200/250: 1/1 성공 (12s), 누적 120/200
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 200: False  cube0=(-0.14043,0.42964)
+[INFO] batch 201/250: 0/1 성공 (17s), 누적 120/201
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=512
+[INFO] Trial 201: True  cube0=(-0.14008,0.42920)
+[INFO] batch 202/250: 1/1 성공 (11s), 누적 121/202
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 202: False  cube0=(-0.14076,0.43045)
+[INFO] batch 203/250: 0/1 성공 (17s), 누적 121/203
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=535
+[INFO] Trial 203: True  cube0=(-0.14024,0.43057)
+[INFO] batch 204/250: 1/1 성공 (12s), 누적 122/204
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=517
+[INFO] Trial 204: True  cube0=(-0.14072,0.43061)
+[INFO] batch 205/250: 1/1 성공 (12s), 누적 123/205
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 205: True  cube0=(-0.14044,0.43087)
+[INFO] batch 206/250: 1/1 성공 (12s), 누적 124/206
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 206: True  cube0=(-0.13906,0.43051)
+[INFO] batch 207/250: 1/1 성공 (12s), 누적 125/207
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 207: False  cube0=(-0.14008,0.42918)
+[INFO] batch 208/250: 0/1 성공 (18s), 누적 125/208
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 208: True  cube0=(-0.13935,0.43025)
+[INFO] batch 209/250: 1/1 성공 (12s), 누적 126/209
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 209: False  cube0=(-0.14070,0.43027)
+[INFO] batch 210/250: 0/1 성공 (17s), 누적 126/210
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=534
+[INFO] Trial 210: True  cube0=(-0.14086,0.43003)
+[INFO] batch 211/250: 1/1 성공 (12s), 누적 127/211
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 211: True  cube0=(-0.13964,0.43073)
+[INFO] batch 212/250: 1/1 성공 (11s), 누적 128/212
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 212: True  cube0=(-0.14029,0.42959)
+[INFO] batch 213/250: 1/1 성공 (12s), 누적 129/213
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 213: False  cube0=(-0.14021,0.42925)
+[INFO] batch 214/250: 0/1 성공 (17s), 누적 129/214
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 214: True  cube0=(-0.13901,0.43089)
+[INFO] batch 215/250: 1/1 성공 (11s), 누적 130/215
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=193
+[INFO] Trial 215: False  cube0=(-0.13966,0.42928)
+[INFO] batch 216/250: 0/1 성공 (4s), 누적 130/216
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 216: True  cube0=(-0.14070,0.43099)
+[INFO] batch 217/250: 1/1 성공 (12s), 누적 131/217
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 217: False  cube0=(-0.14062,0.42942)
+[INFO] batch 218/250: 0/1 성공 (18s), 누적 131/218
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 218: False  cube0=(-0.13930,0.42973)
+[INFO] batch 219/250: 0/1 성공 (18s), 누적 131/219
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 219: True  cube0=(-0.14005,0.42995)
+[INFO] batch 220/250: 1/1 성공 (12s), 누적 132/220
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=525
+[INFO] Trial 220: True  cube0=(-0.13947,0.43007)
+[INFO] batch 221/250: 1/1 성공 (12s), 누적 133/221
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 221: False  cube0=(-0.13924,0.43012)
+[INFO] batch 222/250: 0/1 성공 (17s), 누적 133/222
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 222: False  cube0=(-0.14029,0.42952)
+[INFO] batch 223/250: 0/1 성공 (18s), 누적 133/223
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 223: True  cube0=(-0.13936,0.42957)
+[INFO] batch 224/250: 1/1 성공 (12s), 누적 134/224
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 224: False  cube0=(-0.13965,0.43033)
+[INFO] batch 225/250: 0/1 성공 (17s), 누적 134/225
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 225: False  cube0=(-0.13894,0.42931)
+[INFO] batch 226/250: 0/1 성공 (18s), 누적 134/226
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 226: True  cube0=(-0.14045,0.43045)
+[INFO] batch 227/250: 1/1 성공 (12s), 누적 135/227
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 227: True  cube0=(-0.14021,0.42939)
+[INFO] batch 228/250: 1/1 성공 (12s), 누적 136/228
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 228: True  cube0=(-0.13908,0.43059)
+[INFO] batch 229/250: 1/1 성공 (12s), 누적 137/229
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 229: False  cube0=(-0.14042,0.42932)
+[INFO] batch 230/250: 0/1 성공 (17s), 누적 137/230
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 230: True  cube0=(-0.13918,0.43027)
+[INFO] batch 231/250: 1/1 성공 (12s), 누적 138/231
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 231: False  cube0=(-0.13901,0.43016)
+[INFO] batch 232/250: 0/1 성공 (17s), 누적 138/232
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 232: False  cube0=(-0.14041,0.42940)
+[INFO] batch 233/250: 0/1 성공 (17s), 누적 138/233
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 233: True  cube0=(-0.14003,0.43050)
+[INFO] batch 234/250: 1/1 성공 (12s), 누적 139/234
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 234: False  cube0=(-0.14086,0.42992)
+[INFO] batch 235/250: 0/1 성공 (18s), 누적 139/235
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 235: True  cube0=(-0.14006,0.43047)
+[INFO] batch 236/250: 1/1 성공 (12s), 누적 140/236
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 236: False  cube0=(-0.14048,0.43088)
+[INFO] batch 237/250: 0/1 성공 (18s), 누적 140/237
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 237: False  cube0=(-0.14022,0.43078)
+[INFO] batch 238/250: 0/1 성공 (17s), 누적 140/238
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 238: True  cube0=(-0.13921,0.43090)
+[INFO] batch 239/250: 1/1 성공 (12s), 누적 141/239
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 239: True  cube0=(-0.14035,0.43081)
+[INFO] batch 240/250: 1/1 성공 (12s), 누적 142/240
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 240: False  cube0=(-0.14041,0.42993)
+[INFO] batch 241/250: 0/1 성공 (17s), 누적 142/241
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=526
+[INFO] Trial 241: True  cube0=(-0.14051,0.43010)
+[INFO] batch 242/250: 1/1 성공 (12s), 누적 143/242
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=521
+[INFO] Trial 242: True  cube0=(-0.14072,0.43104)
+[INFO] batch 243/250: 1/1 성공 (12s), 누적 144/243
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 243: False  cube0=(-0.14084,0.43012)
+[INFO] batch 244/250: 0/1 성공 (18s), 누적 144/244
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=516
+[INFO] Trial 244: True  cube0=(-0.13919,0.42939)
+[INFO] batch 245/250: 1/1 성공 (12s), 누적 145/245
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 245: False  cube0=(-0.13967,0.43019)
+[INFO] batch 246/250: 0/1 성공 (18s), 누적 145/246
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 246: False  cube0=(-0.13935,0.43053)
+[INFO] batch 247/250: 0/1 성공 (18s), 누적 145/247
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 247: False  cube0=(-0.13922,0.43072)
+[INFO] batch 248/250: 0/1 성공 (17s), 누적 145/248
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=530
+[INFO] Trial 248: True  cube0=(-0.13970,0.42983)
+[INFO] batch 249/250: 1/1 성공 (12s), 누적 146/249
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 249: False  cube0=(-0.14065,0.42946)
+[INFO] batch 250/250: 0/1 성공 (18s), 누적 146/250
+[INFO] 큐브 궤적 저장: /home/user/lerobot_task1/stage/stage_t2_act.npz
+Successful trials: 146, out of 250
+Success rate: 0.584
+Trial Results: [True, False, True, False, True, True, False, True, True, False, False, True, False, False, True, False, True, True, True, True, False, False, True, True, False, True, True, True, False, True, True, True, True, True, False, True, True, False, True, True, False, True, False, True, True, True, False, True, True, False, False, False, True, True, False, True, True, False, False, False, True, True, False, True, True, True, False, True, False, False, True, True, False, False, False, False, False, False, True, True, True, True, True, True, True, True, False, False, True, False, False, True, True, False, True, True, False, True, True, True, False, True, True, True, True, True, False, True, True, True, True, True, True, False, True, True, False, False, False, False, True, True, False, False, False, False, False, False, True, True, True, True, False, False, True, True, True, True, True, True, False, True, True, True, False, False, True, False, False, True, False, False, True, True, True, True, True, False, True, True, True, True, False, True, False, True, True, True, True, True, True, True, False, True, False, True, False, False, True, False, True, True, True, True, True, False, False, False, True, False, True, False, False, True, False, False, False, False, True, True, False, True, False, True, True, True, True, False, True, False, True, True, True, False, True, False, True, False, False, True, True, False, False, True, False, False, True, True, True, False, True, False, False, True, False, True, False, False, True, True, False, True, True, False, True, False, False, False, True, False]

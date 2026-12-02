@@ -1,0 +1,144 @@
+"""Diffusion Policy 1D conditional U-Net (noise predictor) for the low-dimensional task-2 checkpoint.
+
+Adapted from LeRobot 0.6.1 lerobot/policies/diffusion/modeling_diffusion.py (DiffusionSinusoidalPosEmb,
+DiffusionConv1dBlock, DiffusionConditionalUnet1d, DiffusionConditionalResidualBlock1d), Copyright 2024 Columbia
+Artificial Intelligence, Robotics Lab, and The HuggingFace Inc. team, Apache License 2.0
+(see third_party_licenses/LeRobot-0.6.1-LICENSE). Upstream file sha256:
+b5512f37729ab636badcdd589395ecfd14312289eaa621d6f9d38db9d5df531d.
+
+Changes from upstream (numerics unchanged): einops.rearrange("b t d -> b d t") is replaced by the equivalent
+permute, gradient checkpointing (training only) is removed, the configuration comes from a plain dict.
+Parameter names match upstream `DiffusionModel.unet`, so the exported weights load with strict=True.
+"""
+from __future__ import annotations
+
+import math
+
+import torch
+from torch import Tensor, nn
+
+
+class DiffusionSinusoidalPosEmb(nn.Module):
+    def __init__(self, dim: int):
+        super().__init__()
+        self.dim = dim
+
+    def forward(self, x: Tensor) -> Tensor:
+        device = x.device
+        half_dim = self.dim // 2
+        emb = math.log(10000) / (half_dim - 1)
+        emb = torch.exp(torch.arange(half_dim, device=device) * -emb)
+        emb = x.unsqueeze(-1) * emb.unsqueeze(0)
+        emb = torch.cat((emb.sin(), emb.cos()), dim=-1)
+        return emb
+
+
+class DiffusionConv1dBlock(nn.Module):
+    def __init__(self, inp_channels, out_channels, kernel_size, n_groups=8):
+        super().__init__()
+        self.block = nn.Sequential(
+            nn.Conv1d(inp_channels, out_channels, kernel_size, padding=kernel_size // 2),
+            nn.GroupNorm(n_groups, out_channels),
+            nn.Mish(),
+        )
+
+    def forward(self, x):
+        return self.block(x)
+
+
+class DiffusionConditionalResidualBlock1d(nn.Module):
+    def __init__(self, in_channels: int, out_channels: int, cond_dim: int, kernel_size: int = 3, n_groups: int = 8,
+                 use_film_scale_modulation: bool = False):
+        super().__init__()
+        self.use_film_scale_modulation = use_film_scale_modulation
+        self.out_channels = out_channels
+        self.conv1 = DiffusionConv1dBlock(in_channels, out_channels, kernel_size, n_groups=n_groups)
+        cond_channels = out_channels * 2 if use_film_scale_modulation else out_channels
+        self.cond_encoder = nn.Sequential(nn.Mish(), nn.Linear(cond_dim, cond_channels))
+        self.conv2 = DiffusionConv1dBlock(out_channels, out_channels, kernel_size, n_groups=n_groups)
+        self.residual_conv = (
+            nn.Conv1d(in_channels, out_channels, 1) if in_channels != out_channels else nn.Identity()
+        )
+
+    def forward(self, x: Tensor, cond: Tensor) -> Tensor:
+        out = self.conv1(x)
+        cond_embed = self.cond_encoder(cond).unsqueeze(-1)
+        if self.use_film_scale_modulation:
+            scale = cond_embed[:, : self.out_channels]
+            bias = cond_embed[:, self.out_channels:]
+            out = scale * out + bias
+        else:
+            out = out + cond_embed
+        out = self.conv2(out)
+        out = out + self.residual_conv(x)
+        return out
+
+
+class DiffusionConditionalUnet1d(nn.Module):
+    def __init__(self, cfg: dict, global_cond_dim: int):
+        super().__init__()
+        e = cfg["diffusion_step_embed_dim"]
+        self.diffusion_step_encoder = nn.Sequential(
+            DiffusionSinusoidalPosEmb(e),
+            nn.Linear(e, e * 4),
+            nn.Mish(),
+            nn.Linear(e * 4, e),
+        )
+        cond_dim = e + global_cond_dim
+        down_dims = cfg["down_dims"]
+        in_out = [(cfg["action_dim"], down_dims[0])] + list(zip(down_dims[:-1], down_dims[1:], strict=True))
+        kw = {"cond_dim": cond_dim, "kernel_size": cfg["kernel_size"], "n_groups": cfg["n_groups"],
+              "use_film_scale_modulation": cfg["use_film_scale_modulation"]}
+
+        self.down_modules = nn.ModuleList([])
+        for ind, (dim_in, dim_out) in enumerate(in_out):
+            is_last = ind >= (len(in_out) - 1)
+            self.down_modules.append(nn.ModuleList([
+                DiffusionConditionalResidualBlock1d(dim_in, dim_out, **kw),
+                DiffusionConditionalResidualBlock1d(dim_out, dim_out, **kw),
+                nn.Conv1d(dim_out, dim_out, 3, 2, 1) if not is_last else nn.Identity(),
+            ]))
+
+        self.mid_modules = nn.ModuleList([
+            DiffusionConditionalResidualBlock1d(down_dims[-1], down_dims[-1], **kw),
+            DiffusionConditionalResidualBlock1d(down_dims[-1], down_dims[-1], **kw),
+        ])
+
+        self.up_modules = nn.ModuleList([])
+        for ind, (dim_out, dim_in) in enumerate(reversed(in_out[1:])):
+            is_last = ind >= (len(in_out) - 1)  # as upstream: never true here, so both up blocks upsample
+            self.up_modules.append(nn.ModuleList([
+                DiffusionConditionalResidualBlock1d(dim_in * 2, dim_out, **kw),
+                DiffusionConditionalResidualBlock1d(dim_out, dim_out, **kw),
+                nn.ConvTranspose1d(dim_out, dim_out, 4, 2, 1) if not is_last else nn.Identity(),
+            ]))
+
+        self.final_conv = nn.Sequential(
+            DiffusionConv1dBlock(down_dims[0], down_dims[0], kernel_size=cfg["kernel_size"]),
+            nn.Conv1d(down_dims[0], cfg["action_dim"], 1),
+        )
+
+    def forward(self, x: Tensor, timestep: Tensor, global_cond: Tensor) -> Tensor:
+        """x (B, T, action_dim), timestep (B,), global_cond (B, global_cond_dim) -> (B, T, action_dim)."""
+        x = x.permute(0, 2, 1)  # einops "b t d -> b d t"
+        timesteps_embed = self.diffusion_step_encoder(timestep)
+        global_feature = torch.cat([timesteps_embed, global_cond], axis=-1)
+
+        encoder_skip_features: list[Tensor] = []
+        for resnet, resnet2, downsample in self.down_modules:
+            x = resnet(x, global_feature)
+            x = resnet2(x, global_feature)
+            encoder_skip_features.append(x)
+            x = downsample(x)
+
+        for mid_module in self.mid_modules:
+            x = mid_module(x, global_feature)
+
+        for resnet, resnet2, upsample in self.up_modules:
+            x = torch.cat((x, encoder_skip_features.pop()), dim=1)
+            x = resnet(x, global_feature)
+            x = resnet2(x, global_feature)
+            x = upsample(x)
+
+        x = self.final_conv(x)
+        return x.permute(0, 2, 1)  # einops "b d t -> b t d"

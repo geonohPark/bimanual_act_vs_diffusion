@@ -1,0 +1,199 @@
+{
+  "label": "training_pc_py312_torch2.11__strict-fp32",
+  "python": "3.12.14",
+  "torch": "2.11.0+cu128",
+  "numpy": "2.2.6",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 5070 Ti",
+  "blocked_imports": [
+    "lerobot",
+    "diffusers",
+    "einops",
+    "torchvision"
+  ],
+  "lerobot_in_sys_modules": false,
+  "time": "2026-10-15 16:09:28",
+  "numerics": "strict-fp32",
+  "cudnn": 91900,
+  "act": {
+    "policy": "act",
+    "device": "cuda",
+    "load_ok": true,
+    "action_shape": [
+      745,
+      14
+    ],
+    "reference_shape": [
+      745,
+      14
+    ],
+    "all_finite": true,
+    "raw_action_mae": 0.0,
+    "raw_action_max_abs_err": 0.0,
+    "target_max_abs_err_rad": 0.0,
+    "per_joint_max_abs_err": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_step_over_tol": null,
+    "steps_over_tol": 0,
+    "tol": 1e-05,
+    "new_inference_flags_identical": true,
+    "inference_steps": [
+      0,
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "queue_boundary_99_100": {
+      "new_inference": [
+        false,
+        true
+      ],
+      "reference_new_inference": [
+        false,
+        true
+      ],
+      "max_abs_err": [
+        0.0,
+        0.0
+      ]
+    },
+    "reset_reproducible_max_abs_diff": 0.0,
+    "reference_reset_reproducible_max_abs_diff": 0.0,
+    "clip_count": 1103,
+    "reference_clip_count": 1103,
+    "standalone_ms_new_inference": {
+      "mean": 1.513826875225277,
+      "max": 2.1365730008255923
+    },
+    "standalone_ms_queue_pop": {
+      "mean": 0.021700070575482257,
+      "max": 0.1553390011395095
+    },
+    "reference_ms_new_inference": {
+      "mean": 3.4848410000449803,
+      "max": 6.128846998763038
+    },
+    "reference_ms_queue_pop": {
+      "mean": 0.4880038195280115
+    },
+    "pass": true
+  },
+  "diffusion": {
+    "policy": "diffusion",
+    "device": "cuda",
+    "load_ok": true,
+    "action_shape": [
+      745,
+      14
+    ],
+    "reference_shape": [
+      745,
+      14
+    ],
+    "all_finite": true,
+    "raw_action_mae": 0.0,
+    "raw_action_max_abs_err": 0.0,
+    "target_max_abs_err_rad": 0.0,
+    "per_joint_max_abs_err": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "first_step_over_tol": null,
+    "steps_over_tol": 0,
+    "tol": 1e-05,
+    "new_inference_flags_identical": true,
+    "inference_steps": [
+      0,
+      8,
+      16,
+      24,
+      32,
+      40,
+      48,
+      56,
+      64,
+      72,
+      80,
+      88
+    ],
+    "queue_boundary_7_8": {
+      "new_inference": [
+        false,
+        true
+      ],
+      "reference_new_inference": [
+        false,
+        true
+      ],
+      "max_abs_err": [
+        0.0,
+        0.0
+      ]
+    },
+    "reset_reproducible_max_abs_diff": 0.0,
+    "reference_reset_reproducible_max_abs_diff": 0.0,
+    "clip_count": 0,
+    "reference_clip_count": 0,
+    "standalone_ms_new_inference": {
+      "mean": 69.59725807443667,
+      "max": 71.3782259990694
+    },
+    "standalone_ms_queue_pop": {
+      "mean": 0.14139671275495805,
+      "max": 0.5118989993206924
+    },
+    "reference_ms_new_inference": {
+      "mean": 80.97739165961994,
+      "max": 104.35647499980405
+    },
+    "reference_ms_queue_pop": {
+      "mean": 0.6709826390360049
+    },
+    "scheduler_alphas_cumprod_identical": true,
+    "scheduler_timesteps": [
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      30,
+      20,
+      10,
+      0
+    ],
+    "scheduler_timesteps_identical": true,
+    "pass": true
+  },
+  "lerobot_in_sys_modules_after": false
+}

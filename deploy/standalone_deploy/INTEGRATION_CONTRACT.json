@@ -1,0 +1,298 @@
+{
+  "contract_version": "1.0",
+  "protocol_version": "omx-policy-tcp/1",
+  "transport": "TCP, newline-delimited JSON (one object per line, UTF-8)",
+  "default_ports": {
+    "act": 7001,
+    "diffusion": 7002
+  },
+  "control_rate_hz": 50,
+  "observation": {
+    "fields": [
+      {
+        "name": "observation_state",
+        "shape": [
+          14
+        ],
+        "dtype": "float32",
+        "unit": "rad",
+        "meaning": "q_relative = q_absolute - default_joint_position (simulator convention, sim arm order)",
+        "order": [
+          "left_joint1",
+          "left_joint2",
+          "left_joint3",
+          "left_joint4",
+          "left_joint5",
+          "left_gripper_joint_1",
+          "left_gripper_joint_2",
+          "right_joint1",
+          "right_joint2",
+          "right_joint3",
+          "right_joint4",
+          "right_joint5",
+          "right_gripper_joint_1",
+          "right_gripper_joint_2"
+        ]
+      },
+      {
+        "name": "observation_environment_state",
+        "shape": [
+          6
+        ],
+        "dtype": "float32",
+        "unit": "m",
+        "meaning": "fixed training constant; must be sent exactly as below",
+        "order": [
+          "cube_x",
+          "cube_y",
+          "platform_x",
+          "platform_y",
+          "basket_x",
+          "basket_y"
+        ],
+        "value": [
+          -0.139869,
+          0.430129,
+          -0.312699,
+          0.325,
+          -0.394999,
+          0.55
+        ]
+      }
+    ],
+    "obs_dim_per_timestep": 20,
+    "temporal_history": {
+      "act": {
+        "n_obs_steps": 1,
+        "server_side": true
+      },
+      "diffusion": {
+        "n_obs_steps": 2,
+        "server_side": true,
+        "padding": "right after reset the first observation is duplicated to fill the 2-frame history (LeRobot populate_queues)"
+      }
+    },
+    "send_every_control_step": true
+  },
+  "normalization": {
+    "act": {
+      "observation.state": "MEAN_STD (x-mean)/(std+1e-8)",
+      "observation.environment_state": "IDENTITY",
+      "action_inverse": "x*std+mean"
+    },
+    "diffusion": {
+      "observation.state": "MIN_MAX 2*(x-min)/(max-min)-1",
+      "observation.environment_state": "IDENTITY",
+      "action_inverse": "(x+1)/2*(max-min)+min"
+    },
+    "applied_by": "policy server (clients send raw radians, receive de-normalized actions)"
+  },
+  "action": {
+    "shape": [
+      14
+    ],
+    "dtype": "float32",
+    "order": [
+      "left_joint1",
+      "left_joint2",
+      "left_joint3",
+      "left_joint4",
+      "left_joint5",
+      "left_gripper_joint_1",
+      "left_gripper_joint_2",
+      "right_joint1",
+      "right_joint2",
+      "right_joint3",
+      "right_joint4",
+      "right_joint5",
+      "right_gripper_joint_1",
+      "right_gripper_joint_2"
+    ],
+    "meaning": "raw de-normalized policy action in the canonical simulator convention (NOT a joint angle)",
+    "to_absolute_target": "q_target_sim = default_joint_position + action_scale * action, then clip to simulator_joint_limits_rad",
+    "action_scale": 0.25,
+    "applied_by": "ROS bridge"
+  },
+  "default_joint_position_rad": {
+    "left_joint1": 1.5738643407821655,
+    "left_joint2": -1.7410682439804077,
+    "left_joint3": 1.6613011360168457,
+    "left_joint4": 1.2210487127304077,
+    "left_joint5": -0.04448544234037399,
+    "left_gripper_joint_1": 0.0,
+    "left_gripper_joint_2": 0.0,
+    "right_joint1": 1.5738643407821655,
+    "right_joint2": -1.7410682439804077,
+    "right_joint3": 1.6613011360168457,
+    "right_joint4": 1.2210487127304077,
+    "right_joint5": -0.04448544234037399,
+    "right_gripper_joint_1": 0.0,
+    "right_gripper_joint_2": 0.0
+  },
+  "simulator_joint_limits_rad": {
+    "left_joint1": [
+      -4.712389,
+      6.283185
+    ],
+    "left_joint2": [
+      -2.094395,
+      1.570796
+    ],
+    "left_joint3": [
+      -2.094395,
+      1.570796
+    ],
+    "left_joint4": [
+      -1.745329,
+      1.745329
+    ],
+    "left_joint5": [
+      -4.712389,
+      4.712389
+    ],
+    "left_gripper_joint_1": [
+      0.0,
+      1.745329
+    ],
+    "left_gripper_joint_2": [
+      -1.745329,
+      0.0
+    ],
+    "right_joint1": [
+      -4.712389,
+      6.283185
+    ],
+    "right_joint2": [
+      -2.094395,
+      1.570796
+    ],
+    "right_joint3": [
+      -2.094395,
+      1.570796
+    ],
+    "right_joint4": [
+      -1.745329,
+      1.745329
+    ],
+    "right_joint5": [
+      -4.712389,
+      4.712389
+    ],
+    "right_gripper_joint_1": [
+      0.0,
+      1.745329
+    ],
+    "right_gripper_joint_2": [
+      -1.745329,
+      0.0
+    ]
+  },
+  "queues": {
+    "act": {
+      "chunk_size": 100,
+      "n_action_steps": 100,
+      "new_inference_when": "action queue empty (policy_step 0, 100, 200, ...)",
+      "temporal_ensemble": null
+    },
+    "diffusion": {
+      "horizon": 16,
+      "n_action_steps": 8,
+      "executed_horizon_indices": [
+        1,
+        9
+      ],
+      "new_inference_when": "action queue empty (policy_step 0, 8, 16, ...)",
+      "scheduler": "DDIM, 10 steps, eta=0, timesteps [90,80,...,0] (trained as DDPM 100)"
+    }
+  },
+  "reset": {
+    "request": {
+      "cmd": "reset",
+      "seed": 2026
+    },
+    "clears": [
+      "ACT action queue",
+      "Diffusion observation history",
+      "Diffusion action queue",
+      "logical policy_step"
+    ],
+    "seed_semantics": "torch.manual_seed(seed) on reset; Diffusion draws one randn((1,16,14)) per inference from the default generator of the model device. Same seed + same observation sequence + same numerics/build -> identical actions.",
+    "call_when": "at the start of every episode, with the robot at the default pose, before the first step"
+  },
+  "numerics": {
+    "default": "pytorch-default (TF32 conv allowed, as evaluated)",
+    "alternative": "strict-fp32 (bit-reproducible across torch/cuDNN builds)"
+  },
+  "sim_to_real": {
+    "sim_left_yellow_arm": "physical pair2",
+    "sim_right_green_arm": "physical pair1",
+    "physical_command_joints_per_arm": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5",
+      "gripper_joint_1"
+    ],
+    "gripper_joint_2": "not an independent motor; = -gripper_joint_1 (mimic). Ignore the policy's gripper_joint_2 entry when commanding hardware.",
+    "applied_by": "ROS bridge"
+  },
+  "messages": {
+    "health": {
+      "request": {
+        "cmd": "health"
+      },
+      "response_keys": [
+        "ok",
+        "protocol",
+        "policy",
+        "runtime",
+        "uses_lerobot",
+        "obs_dim",
+        "action_dim",
+        "n_obs_steps",
+        "n_action_steps",
+        "device",
+        "numerics",
+        "policy_step",
+        "queue_remaining",
+        "torch"
+      ]
+    },
+    "step": {
+      "request": {
+        "cmd": "step",
+        "observation_state": "[14 floats]",
+        "observation_environment_state": "[6 floats]"
+      },
+      "response": {
+        "ok": true,
+        "action": "[14 floats]",
+        "new_inference": "bool",
+        "policy_step": "int (0-based, before increment)",
+        "inference_ms": "float (server compute time of this step)",
+        "queue_remaining": "int"
+      }
+    },
+    "predict_chunk": {
+      "request": {
+        "cmd": "predict_chunk",
+        "observation_state": "[14]",
+        "observation_environment_state": "[6]",
+        "seed": 0
+      },
+      "response": {
+        "chunk": "ACT [100][14] / Diffusion [16][14] de-normalized",
+        "executed_indices": "[start, end)"
+      },
+      "note": "debug only; does not change queues or the rollout RNG"
+    },
+    "error": {
+      "response": {
+        "ok": false,
+        "error": "string"
+      },
+      "note": "malformed requests leave the policy state unchanged"
+    }
+  }
+}

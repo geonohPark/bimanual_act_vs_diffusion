@@ -1,0 +1,34 @@
+{
+  "n_obs_steps": 2,
+  "horizon": 16,
+  "n_action_steps": 8,
+  "down_dims": [
+    256,
+    512,
+    1024
+  ],
+  "kernel_size": 5,
+  "n_groups": 8,
+  "diffusion_step_embed_dim": 256,
+  "use_film_scale_modulation": true,
+  "state_dim": 14,
+  "env_state_dim": 6,
+  "action_dim": 14,
+  "scheduler": {
+    "train_type": "DDPM",
+    "num_train_timesteps": 100,
+    "beta_schedule": "squaredcos_cap_v2",
+    "clip_sample": true,
+    "clip_sample_range": 1.0,
+    "prediction_type": "epsilon"
+  },
+  "deploy_inference_steps": 10,
+  "deploy_scheduler": "DDIM (eta=0, leading spacing, set_alpha_to_one)",
+  "normalization": {
+    "observation.state": "MIN_MAX",
+    "observation.environment_state": "IDENTITY",
+    "action": "MIN_MAX",
+    "eps": 1e-08
+  },
+  "source": "LeRobot 0.6.1 DiffusionPolicy, task2_final/diffusion_5000ep/pretrained_model"
+}

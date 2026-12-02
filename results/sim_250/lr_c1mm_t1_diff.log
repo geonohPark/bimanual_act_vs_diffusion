@@ -1,0 +1,2401 @@
+[INFO][AppLauncher]: Using device: cuda:0
+[INFO][AppLauncher]: Loading experience file: /home/user/IsaacLab51/apps/isaaclab.python.headless.kit
+Loading user config located at: '/home/user/anaconda3/envs/isaaclab51/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/user/anaconda3/envs/isaaclab51/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261030_101852.log
+2026-10-30T01:18:52Z [54ms] [Warning] [carb.omniclient.plugin]  Main: core: Ignoring proxy 'localhost:8891' from omniverse.toml. This is a stale configuration from omniverse cache v1. Please remove this from your omniverse.toml.
+2026-10-30T01:18:52Z [73ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-10-30T01:18:52Z [467ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-10-30T01:18:52Z [474ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 580.178.04    | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|---------------------------------------------------------------------------------------------|
+| 0   | NVIDIA GeForce RTX 5070 Ti       | Yes: 0 |     | 16549   MB | 10de      | 0          |
+|     |                                  |        |     |            | 2c05      | 760357e3.. |
+|     |                                  |        |     |            | 1         |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 6.8.0-138-generic
+| XServer Vendor: The X.Org Foundation, XServer Version: 12101004 (1.21.1.4)
+| Processor: 13th Gen Intel(R) Core(TM) i5-13400F
+| Bare Metal Cores: 10 | Bare Metal Logical Cores: 20
+| Available Cores:  16 
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 64135 | Free Memory: 53865
+| Total Page/Swap (MB): 2047 | Free Page/Swap: 8
+|---------------------------------------------------------------------------------------------|
+2026-10-30T01:19:01Z [8,983ms] [Warning] [gpu.foundation.plugin] CPU performance profile is set to powersave. This profile sets the CPU to the lowest frequency reducing performance.
+2026-10-30T01:19:01Z [8,991ms] [Warning] [gpu.foundation.plugin] IOMMU is enabled.
+[INFO]: Parsing configuration from: <function make_env_cfg_play at 0x7a9e24e0f600>
+2026-10-30T01:19:01Z [9,205ms] [Warning] [isaaclab.envs.manager_based_env] Seed not set for the environment. The environment creation may not be deterministic.
+
+[36m======================================================================================[0m
+[36m[1m[INFO][IsaacLab]: Logging to file: /tmp/isaaclab/logs/isaaclab_2026-10-30_10-19-01.log[0m
+[36m======================================================================================[0m
+
+[33m10:19:01 [simulation_context.py] WARNING: The `enable_external_forces_every_iteration` parameter in the PhysxCfg is set to False. If you are experiencing noisy velocities, consider enabling this flag. You may need to slightly increase the number of velocity iterations (setting it to 1 or 2 rather than 0), together with this flag, to improve the accuracy of velocity updates.[0m
+[INFO]: Base environment:
+	Environment device    : cuda:0
+	Environment seed      : None
+	Physics step-size     : 0.01
+	Rendering step-size   : 0.02
+	Environment step-size : 0.02
+[INFO]: Time taken for scene creation : 0.943889 seconds
+[INFO]: Scene manager:  <class InteractiveScene>
+	Number of environments: 1
+	Environment spacing   : 3.0
+	Source prim name      : /World/envs/env_0
+	Global prim paths     : []
+	Replicate physics     : True
+[INFO]: Starting the simulation. This may take a few seconds. Please wait...
+2026-10-30T01:19:02Z [10,164ms] [Error] [omni.physx.plugin] Usd Physics: PhysxMimicJointAPI at /World/envs/env_0/RobotLeft/joints/gripper_joint_2 must have exactly 1 "referenceJoint" relationship defined.
+
+2026-10-30T01:19:02Z [10,166ms] [Error] [omni.physx.plugin] Usd Physics: PhysxMimicJointAPI at /World/envs/env_0/RobotRight/joints/gripper_joint_2 must have exactly 1 "referenceJoint" relationship defined.
+
+[INFO]: Time taken for simulation start : 0.511251 seconds
+[INFO] Command Manager:  <CommandManager> contains 2 active terms.
++-----------------------------------------------+
+|              Active Command Terms             |
++-------+------------------+--------------------+
+| Index | Name             |        Type        |
++-------+------------------+--------------------+
+|   0   | yellow_cube_pose | UniformPoseCommand |
+|   1   | green_cube_pose  | UniformPoseCommand |
++-------+------------------+--------------------+
+
+[INFO] Event Manager:  <EventManager> contains 1 active terms.
++---------------------------------------+
+|  Active Event Terms in Mode: 'reset'  |
++--------+------------------------------+
+| Index  | Name                         |
++--------+------------------------------+
+|   0    | reset_all                    |
+|   1    | reset_yellow_cube_position   |
+|   2    | reset_green_cube_position    |
++--------+------------------------------+
+
+[INFO] Recorder Manager:  <RecorderManager> contains 0 active terms.
++---------------------+
+| Active Recorder Terms |
++-----------+---------+
+|   Index   | Name    |
++-----------+---------+
++-----------+---------+
+
+[INFO] Action Manager:  <ActionManager> contains 2 active terms.
++--------------------------------------+
+|   Active Action Terms (shape: 14)    |
++-------+------------------+-----------+
+| Index | Name             | Dimension |
++-------+------------------+-----------+
+|   0   | left_arm_action  |         7 |
+|   1   | right_arm_action |         7 |
++-------+------------------+-----------+
+
+[INFO] Observation Manager: <ObservationManager> contains 1 groups.
++------------------------------------------------+
+|  Active Observation Terms in Group: 'policy'   |
++-------+--------------------------------+-------+
+| Index | Name                           | Shape |
++-------+--------------------------------+-------+
+|   0   | left_joint_pos                 |  (7,) |
+|   1   | right_joint_pos                |  (7,) |
+|   2   | left_joint_vel                 |  (7,) |
+|   3   | right_joint_vel                |  (7,) |
+|   4   | yellow_cube_position_left_root |  (3,) |
+|   5   | green_cube_position_right_root |  (3,) |
+|   6   | yellow_target_position         |  (7,) |
+|   7   | green_target_position          |  (7,) |
+|   8   | actions                        | (14,) |
++-------+--------------------------------+-------+
+
+[INFO] Termination Manager:  <TerminationManager> contains 1 active terms.
++----------------------------------+
+|     Active Termination Terms     |
++-------+---------------+----------+
+| Index | Name          | Time Out |
++-------+---------------+----------+
+|   0   | cube_dropping |  False   |
++-------+---------------+----------+
+
+[INFO] Reward Manager:  <RewardManager> contains 9 active terms.
++---------------------------------------------+
+|             Active Reward Terms             |
++-------+---------------------------+---------+
+| Index | Name                      |  Weight |
++-------+---------------------------+---------+
+|   0   | left_reaching_yellow_cube |     0.6 |
+|   1   | right_reaching_green_cube |     0.6 |
+|   2   | yellow_cube_lifted        |     8.0 |
+|   3   | green_cube_lifted         |     8.0 |
+|   4   | yellow_cube_goal_tracking |    10.0 |
+|   5   | green_cube_goal_tracking  |    10.0 |
+|   6   | action_rate               | -0.0001 |
+|   7   | left_joint_vel            | -0.0001 |
+|   8   | right_joint_vel           | -0.0001 |
++-------+---------------------------+---------+
+
+[INFO] Curriculum Manager:  <CurriculumManager> contains 3 active terms.
++---------------------------+
+|  Active Curriculum Terms  |
++--------+------------------+
+| Index  | Name             |
++--------+------------------+
+|   0    | action_rate      |
+|   1    | left_joint_vel   |
+|   2    | right_joint_vel  |
++--------+------------------+
+
+[INFO]: Completed setting up the environment...
+[INFO] policy server: type=diffusion n_obs_steps=2 n_action_steps=8 temporal_ensemble_coeff=None scheduler=DDIM inference_steps=10
+[INFO] task1 num_envs=1 num_rollouts=250 horizon=708 yellow=-0.156908,0.393451 green=-0.387259,0.477005 obs_noise=±0.0 ticks (±0.00000 rad)
+[INFO] cube_xy_range=±1.0mm (두 큐브 독립, 시드 2026)
+2026-10-30T01:19:03Z [11,861ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/body_pose_01.
+2026-10-30T01:19:03Z [11,861ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/body_pose.
+2026-10-30T01:19:03Z [11,861ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/goal_pose.
+2026-10-30T01:19:03Z [11,861ms] [Warning] [omni.physx.fabric.plugin] FabricManager::initializePointInstancer mismatched prototypes on point instancer: /Visuals/Command/goal_pose_01.
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 0: False  yellow0=(-0.15717,0.39406) green0=(-0.38803,0.47660)
+[INFO] batch 1/250: 0/1 성공 (17s), 누적 0/1
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=489
+[INFO] Trial 1: True  yellow0=(-0.15686,0.39399) green0=(-0.38686,0.47715)
+[INFO] batch 2/250: 1/1 성공 (12s), 누적 1/2
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=681
+[INFO] Trial 2: True  yellow0=(-0.15607,0.39393) green0=(-0.38704,0.47792)
+[INFO] batch 3/250: 1/1 성공 (17s), 누적 2/3
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 3: False  yellow0=(-0.15713,0.39286) green0=(-0.38730,0.47741)
+[INFO] batch 4/250: 0/1 성공 (16s), 누적 2/4
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 4: False  yellow0=(-0.15763,0.39344) green0=(-0.38734,0.47664)
+[INFO] batch 5/250: 0/1 성공 (17s), 누적 2/5
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=513
+[INFO] Trial 5: True  yellow0=(-0.15722,0.39258) green0=(-0.38663,0.47669)
+[INFO] batch 6/250: 1/1 성공 (12s), 누적 3/6
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=440
+[INFO] Trial 6: True  yellow0=(-0.15736,0.39383) green0=(-0.38798,0.47687)
+[INFO] batch 7/250: 1/1 성공 (10s), 누적 4/7
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=486
+[INFO] Trial 7: True  yellow0=(-0.15779,0.39430) green0=(-0.38825,0.47684)
+[INFO] batch 8/250: 1/1 성공 (12s), 누적 5/8
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 8: False  yellow0=(-0.15729,0.39396) green0=(-0.38823,0.47700)
+[INFO] batch 9/250: 0/1 성공 (16s), 누적 5/9
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 9: False  yellow0=(-0.15604,0.39405) green0=(-0.38636,0.47747)
+[INFO] batch 10/250: 0/1 성공 (17s), 누적 5/10
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 10: False  yellow0=(-0.15605,0.39257) green0=(-0.38735,0.47625)
+[INFO] batch 11/250: 0/1 성공 (16s), 누적 5/11
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=500
+[PLAY] step=0500 success=1/1 finished=1/1
+[INFO] Trial 11: True  yellow0=(-0.15738,0.39303) green0=(-0.38798,0.47610)
+[INFO] batch 12/250: 1/1 성공 (12s), 누적 6/12
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 12: False  yellow0=(-0.15722,0.39366) green0=(-0.38823,0.47753)
+[INFO] batch 13/250: 0/1 성공 (17s), 누적 6/13
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=410
+[INFO] Trial 13: True  yellow0=(-0.15680,0.39269) green0=(-0.38796,0.47651)
+[INFO] batch 14/250: 1/1 성공 (10s), 누적 7/14
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=484
+[INFO] Trial 14: True  yellow0=(-0.15790,0.39353) green0=(-0.38797,0.47776)
+[INFO] batch 15/250: 1/1 성공 (12s), 누적 8/15
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 15: False  yellow0=(-0.15720,0.39271) green0=(-0.38753,0.47800)
+[INFO] batch 16/250: 0/1 성공 (16s), 누적 8/16
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 16: False  yellow0=(-0.15630,0.39331) green0=(-0.38742,0.47796)
+[INFO] batch 17/250: 0/1 성공 (16s), 누적 8/17
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=469
+[INFO] Trial 17: True  yellow0=(-0.15611,0.39416) green0=(-0.38723,0.47637)
+[INFO] batch 18/250: 1/1 성공 (11s), 누적 9/18
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=362
+[INFO] Trial 18: True  yellow0=(-0.15692,0.39412) green0=(-0.38710,0.47624)
+[INFO] batch 19/250: 1/1 성공 (9s), 누적 10/19
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=129
+[INFO] Trial 19: False  yellow0=(-0.15622,0.39260) green0=(-0.38793,0.47749)
+[INFO] batch 20/250: 0/1 성공 (3s), 누적 10/20
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=408
+[INFO] Trial 20: True  yellow0=(-0.15689,0.39271) green0=(-0.38719,0.47748)
+[INFO] batch 21/250: 1/1 성공 (10s), 누적 11/21
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 21: False  yellow0=(-0.15638,0.39436) green0=(-0.38686,0.47748)
+[INFO] batch 22/250: 0/1 성공 (16s), 누적 11/22
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=409
+[INFO] Trial 22: True  yellow0=(-0.15717,0.39331) green0=(-0.38696,0.47702)
+[INFO] batch 23/250: 1/1 성공 (10s), 누적 12/23
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=440
+[INFO] Trial 23: True  yellow0=(-0.15778,0.39339) green0=(-0.38701,0.47721)
+[INFO] batch 24/250: 1/1 성공 (11s), 누적 13/24
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=442
+[INFO] Trial 24: True  yellow0=(-0.15642,0.39383) green0=(-0.38660,0.47795)
+[INFO] batch 25/250: 1/1 성공 (10s), 누적 14/25
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=347
+[INFO] Trial 25: True  yellow0=(-0.15773,0.39393) green0=(-0.38627,0.47691)
+[INFO] batch 26/250: 1/1 성공 (9s), 누적 15/26
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 26: False  yellow0=(-0.15687,0.39399) green0=(-0.38665,0.47677)
+[INFO] batch 27/250: 0/1 성공 (17s), 누적 15/27
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 27: False  yellow0=(-0.15613,0.39354) green0=(-0.38676,0.47769)
+[INFO] batch 28/250: 0/1 성공 (16s), 누적 15/28
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=353
+[INFO] Trial 28: True  yellow0=(-0.15789,0.39316) green0=(-0.38731,0.47683)
+[INFO] batch 29/250: 1/1 성공 (8s), 누적 16/29
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=494
+[INFO] Trial 29: True  yellow0=(-0.15751,0.39274) green0=(-0.38777,0.47667)
+[INFO] batch 30/250: 1/1 성공 (12s), 누적 17/30
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=377
+[INFO] Trial 30: True  yellow0=(-0.15662,0.39373) green0=(-0.38801,0.47796)
+[INFO] batch 31/250: 1/1 성공 (9s), 누적 18/31
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=340
+[INFO] Trial 31: False  yellow0=(-0.15689,0.39402) green0=(-0.38765,0.47662)
+[INFO] batch 32/250: 0/1 성공 (8s), 누적 18/32
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 32: False  yellow0=(-0.15712,0.39301) green0=(-0.38675,0.47627)
+[INFO] batch 33/250: 0/1 성공 (17s), 누적 18/33
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=454
+[INFO] Trial 33: True  yellow0=(-0.15634,0.39291) green0=(-0.38705,0.47690)
+[INFO] batch 34/250: 1/1 성공 (11s), 누적 19/34
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 34: False  yellow0=(-0.15641,0.39356) green0=(-0.38790,0.47789)
+[INFO] batch 35/250: 0/1 성공 (16s), 누적 19/35
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 35: False  yellow0=(-0.15721,0.39295) green0=(-0.38778,0.47771)
+[INFO] batch 36/250: 0/1 성공 (16s), 누적 19/36
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 36: False  yellow0=(-0.15703,0.39406) green0=(-0.38683,0.47657)
+[INFO] batch 37/250: 0/1 성공 (16s), 누적 19/37
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=387
+[INFO] Trial 37: True  yellow0=(-0.15610,0.39289) green0=(-0.38713,0.47722)
+[INFO] batch 38/250: 1/1 성공 (9s), 누적 20/38
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 38: False  yellow0=(-0.15634,0.39309) green0=(-0.38697,0.47731)
+[INFO] batch 39/250: 0/1 성공 (17s), 누적 20/39
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=219
+[INFO] Trial 39: False  yellow0=(-0.15698,0.39414) green0=(-0.38679,0.47689)
+[INFO] batch 40/250: 0/1 성공 (5s), 누적 20/40
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 40: False  yellow0=(-0.15689,0.39408) green0=(-0.38687,0.47744)
+[INFO] batch 41/250: 0/1 성공 (16s), 누적 20/41
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=374
+[INFO] Trial 41: True  yellow0=(-0.15753,0.39406) green0=(-0.38704,0.47767)
+[INFO] batch 42/250: 1/1 성공 (9s), 누적 21/42
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=425
+[INFO] Trial 42: True  yellow0=(-0.15714,0.39249) green0=(-0.38786,0.47687)
+[INFO] batch 43/250: 1/1 성공 (10s), 누적 22/43
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 43: False  yellow0=(-0.15597,0.39424) green0=(-0.38769,0.47736)
+[INFO] batch 44/250: 0/1 성공 (16s), 누적 22/44
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 44: False  yellow0=(-0.15640,0.39440) green0=(-0.38791,0.47752)
+[INFO] batch 45/250: 0/1 성공 (17s), 누적 22/45
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 45: False  yellow0=(-0.15740,0.39277) green0=(-0.38707,0.47704)
+[INFO] batch 46/250: 0/1 성공 (17s), 누적 22/46
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 46: False  yellow0=(-0.15738,0.39396) green0=(-0.38798,0.47777)
+[INFO] batch 47/250: 0/1 성공 (16s), 누적 22/47
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=419
+[INFO] Trial 47: True  yellow0=(-0.15649,0.39290) green0=(-0.38655,0.47673)
+[INFO] batch 48/250: 1/1 성공 (10s), 누적 23/48
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 48: False  yellow0=(-0.15742,0.39261) green0=(-0.38713,0.47743)
+[INFO] batch 49/250: 0/1 성공 (16s), 누적 23/49
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=415
+[INFO] Trial 49: True  yellow0=(-0.15606,0.39425) green0=(-0.38816,0.47722)
+[INFO] batch 50/250: 1/1 성공 (10s), 누적 24/50
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 50: False  yellow0=(-0.15781,0.39380) green0=(-0.38720,0.47735)
+[INFO] batch 51/250: 0/1 성공 (16s), 누적 24/51
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 51: False  yellow0=(-0.15609,0.39420) green0=(-0.38807,0.47663)
+[INFO] batch 52/250: 0/1 성공 (16s), 누적 24/52
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 52: False  yellow0=(-0.15784,0.39293) green0=(-0.38665,0.47773)
+[INFO] batch 53/250: 0/1 성공 (17s), 누적 24/53
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=504
+[INFO] Trial 53: True  yellow0=(-0.15726,0.39422) green0=(-0.38668,0.47606)
+[INFO] batch 54/250: 1/1 성공 (12s), 누적 25/54
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=433
+[INFO] Trial 54: True  yellow0=(-0.15761,0.39444) green0=(-0.38682,0.47624)
+[INFO] batch 55/250: 1/1 성공 (10s), 누적 26/55
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=581
+[INFO] Trial 55: True  yellow0=(-0.15778,0.39408) green0=(-0.38811,0.47768)
+[INFO] batch 56/250: 1/1 성공 (14s), 누적 27/56
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 56: False  yellow0=(-0.15707,0.39432) green0=(-0.38680,0.47623)
+[INFO] batch 57/250: 0/1 성공 (17s), 누적 27/57
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=379
+[INFO] Trial 57: True  yellow0=(-0.15679,0.39369) green0=(-0.38757,0.47621)
+[INFO] batch 58/250: 1/1 성공 (9s), 누적 28/58
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 58: False  yellow0=(-0.15701,0.39431) green0=(-0.38662,0.47639)
+[INFO] batch 59/250: 0/1 성공 (16s), 누적 28/59
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 59: False  yellow0=(-0.15717,0.39272) green0=(-0.38798,0.47684)
+[INFO] batch 60/250: 0/1 성공 (16s), 누적 28/60
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 60: False  yellow0=(-0.15606,0.39354) green0=(-0.38665,0.47604)
+[INFO] batch 61/250: 0/1 성공 (16s), 누적 28/61
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 61: False  yellow0=(-0.15626,0.39249) green0=(-0.38813,0.47613)
+[INFO] batch 62/250: 0/1 성공 (16s), 누적 28/62
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=444
+[INFO] Trial 62: True  yellow0=(-0.15682,0.39263) green0=(-0.38744,0.47603)
+[INFO] batch 63/250: 1/1 성공 (11s), 누적 29/63
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=431
+[INFO] Trial 63: True  yellow0=(-0.15602,0.39258) green0=(-0.38794,0.47728)
+[INFO] batch 64/250: 1/1 성공 (10s), 누적 30/64
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=392
+[INFO] Trial 64: True  yellow0=(-0.15628,0.39312) green0=(-0.38640,0.47613)
+[INFO] batch 65/250: 1/1 성공 (9s), 누적 31/65
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=396
+[INFO] Trial 65: True  yellow0=(-0.15653,0.39289) green0=(-0.38740,0.47739)
+[INFO] batch 66/250: 1/1 성공 (9s), 누적 32/66
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 66: False  yellow0=(-0.15727,0.39298) green0=(-0.38825,0.47617)
+[INFO] batch 67/250: 0/1 성공 (16s), 누적 32/67
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 67: False  yellow0=(-0.15720,0.39273) green0=(-0.38787,0.47605)
+[INFO] batch 68/250: 0/1 성공 (17s), 누적 32/68
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 68: False  yellow0=(-0.15765,0.39438) green0=(-0.38751,0.47691)
+[INFO] batch 69/250: 0/1 성공 (16s), 누적 32/69
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 69: False  yellow0=(-0.15666,0.39353) green0=(-0.38757,0.47756)
+[INFO] batch 70/250: 0/1 성공 (17s), 누적 32/70
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 70: False  yellow0=(-0.15644,0.39299) green0=(-0.38627,0.47687)
+[INFO] batch 71/250: 0/1 성공 (17s), 누적 32/71
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 71: False  yellow0=(-0.15763,0.39333) green0=(-0.38646,0.47685)
+[INFO] batch 72/250: 0/1 성공 (17s), 누적 32/72
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 72: False  yellow0=(-0.15655,0.39278) green0=(-0.38775,0.47640)
+[INFO] batch 73/250: 0/1 성공 (16s), 누적 32/73
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 73: False  yellow0=(-0.15666,0.39375) green0=(-0.38639,0.47718)
+[INFO] batch 74/250: 0/1 성공 (16s), 누적 32/74
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=406
+[INFO] Trial 74: True  yellow0=(-0.15644,0.39395) green0=(-0.38702,0.47718)
+[INFO] batch 75/250: 1/1 성공 (10s), 누적 33/75
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=320
+[INFO] Trial 75: True  yellow0=(-0.15612,0.39353) green0=(-0.38718,0.47798)
+[INFO] batch 76/250: 1/1 성공 (8s), 누적 34/76
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=370
+[INFO] Trial 76: True  yellow0=(-0.15784,0.39442) green0=(-0.38758,0.47630)
+[INFO] batch 77/250: 1/1 성공 (9s), 누적 35/77
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 77: False  yellow0=(-0.15613,0.39289) green0=(-0.38720,0.47675)
+[INFO] batch 78/250: 0/1 성공 (17s), 누적 35/78
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 78: False  yellow0=(-0.15649,0.39360) green0=(-0.38648,0.47606)
+[INFO] batch 79/250: 0/1 성공 (17s), 누적 35/79
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=649
+[INFO] Trial 79: True  yellow0=(-0.15698,0.39371) green0=(-0.38750,0.47666)
+[INFO] batch 80/250: 1/1 성공 (16s), 누적 36/80
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=407
+[INFO] Trial 80: True  yellow0=(-0.15633,0.39387) green0=(-0.38694,0.47602)
+[INFO] batch 81/250: 1/1 성공 (10s), 누적 37/81
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 81: False  yellow0=(-0.15600,0.39293) green0=(-0.38630,0.47745)
+[INFO] batch 82/250: 0/1 성공 (16s), 누적 37/82
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=375
+[INFO] Trial 82: True  yellow0=(-0.15632,0.39348) green0=(-0.38818,0.47668)
+[INFO] batch 83/250: 1/1 성공 (9s), 누적 38/83
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=417
+[INFO] Trial 83: True  yellow0=(-0.15782,0.39311) green0=(-0.38667,0.47608)
+[INFO] batch 84/250: 1/1 성공 (10s), 누적 39/84
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=662
+[INFO] Trial 84: True  yellow0=(-0.15627,0.39290) green0=(-0.38661,0.47662)
+[INFO] batch 85/250: 1/1 성공 (16s), 누적 40/85
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=501
+[INFO] Trial 85: True  yellow0=(-0.15650,0.39266) green0=(-0.38663,0.47622)
+[INFO] batch 86/250: 1/1 성공 (12s), 누적 41/86
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 86: False  yellow0=(-0.15606,0.39312) green0=(-0.38629,0.47615)
+[INFO] batch 87/250: 0/1 성공 (17s), 누적 41/87
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 87: False  yellow0=(-0.15665,0.39371) green0=(-0.38782,0.47718)
+[INFO] batch 88/250: 0/1 성공 (16s), 누적 41/88
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=428
+[INFO] Trial 88: True  yellow0=(-0.15766,0.39388) green0=(-0.38769,0.47728)
+[INFO] batch 89/250: 1/1 성공 (10s), 누적 42/89
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=393
+[INFO] Trial 89: True  yellow0=(-0.15712,0.39325) green0=(-0.38651,0.47741)
+[INFO] batch 90/250: 1/1 성공 (9s), 누적 43/90
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 90: False  yellow0=(-0.15598,0.39441) green0=(-0.38696,0.47716)
+[INFO] batch 91/250: 0/1 성공 (16s), 누적 43/91
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=349
+[INFO] Trial 91: True  yellow0=(-0.15610,0.39278) green0=(-0.38762,0.47765)
+[INFO] batch 92/250: 1/1 성공 (8s), 누적 44/92
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 92: False  yellow0=(-0.15719,0.39423) green0=(-0.38746,0.47698)
+[INFO] batch 93/250: 0/1 성공 (17s), 누적 44/93
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=405
+[INFO] Trial 93: True  yellow0=(-0.15749,0.39422) green0=(-0.38737,0.47745)
+[INFO] batch 94/250: 1/1 성공 (10s), 누적 45/94
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 94: False  yellow0=(-0.15733,0.39337) green0=(-0.38654,0.47741)
+[INFO] batch 95/250: 0/1 성공 (16s), 누적 45/95
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 95: False  yellow0=(-0.15624,0.39400) green0=(-0.38667,0.47625)
+[INFO] batch 96/250: 0/1 성공 (17s), 누적 45/96
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 96: False  yellow0=(-0.15720,0.39309) green0=(-0.38666,0.47621)
+[INFO] batch 97/250: 0/1 성공 (17s), 누적 45/97
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=407
+[INFO] Trial 97: True  yellow0=(-0.15779,0.39258) green0=(-0.38725,0.47756)
+[INFO] batch 98/250: 1/1 성공 (10s), 누적 46/98
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=356
+[INFO] Trial 98: True  yellow0=(-0.15770,0.39354) green0=(-0.38826,0.47706)
+[INFO] batch 99/250: 1/1 성공 (9s), 누적 47/99
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=392
+[INFO] Trial 99: True  yellow0=(-0.15611,0.39270) green0=(-0.38804,0.47748)
+[INFO] batch 100/250: 1/1 성공 (9s), 누적 48/100
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 100: False  yellow0=(-0.15770,0.39403) green0=(-0.38771,0.47606)
+[INFO] batch 101/250: 0/1 성공 (16s), 누적 48/101
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=359
+[INFO] Trial 101: False  yellow0=(-0.15779,0.39383) green0=(-0.38645,0.47740)
+[INFO] batch 102/250: 0/1 성공 (9s), 누적 48/102
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 102: False  yellow0=(-0.15608,0.39300) green0=(-0.38700,0.47707)
+[INFO] batch 103/250: 0/1 성공 (17s), 누적 48/103
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 103: False  yellow0=(-0.15724,0.39380) green0=(-0.38731,0.47800)
+[INFO] batch 104/250: 0/1 성공 (17s), 누적 48/104
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 104: False  yellow0=(-0.15737,0.39382) green0=(-0.38735,0.47731)
+[INFO] batch 105/250: 0/1 성공 (16s), 누적 48/105
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=471
+[INFO] Trial 105: True  yellow0=(-0.15704,0.39339) green0=(-0.38730,0.47675)
+[INFO] batch 106/250: 1/1 성공 (11s), 누적 49/106
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 106: False  yellow0=(-0.15610,0.39272) green0=(-0.38733,0.47697)
+[INFO] batch 107/250: 0/1 성공 (16s), 누적 49/107
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=434
+[INFO] Trial 107: True  yellow0=(-0.15753,0.39402) green0=(-0.38638,0.47658)
+[INFO] batch 108/250: 1/1 성공 (10s), 누적 50/108
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=333
+[INFO] Trial 108: True  yellow0=(-0.15633,0.39301) green0=(-0.38746,0.47759)
+[INFO] batch 109/250: 1/1 성공 (8s), 누적 51/109
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=422
+[INFO] Trial 109: True  yellow0=(-0.15704,0.39266) green0=(-0.38665,0.47781)
+[INFO] batch 110/250: 1/1 성공 (10s), 누적 52/110
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=455
+[INFO] Trial 110: True  yellow0=(-0.15672,0.39256) green0=(-0.38754,0.47629)
+[INFO] batch 111/250: 1/1 성공 (11s), 누적 53/111
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 111: False  yellow0=(-0.15723,0.39431) green0=(-0.38693,0.47707)
+[INFO] batch 112/250: 0/1 성공 (16s), 누적 53/112
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 112: False  yellow0=(-0.15751,0.39398) green0=(-0.38752,0.47617)
+[INFO] batch 113/250: 0/1 성공 (17s), 누적 53/113
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 113: False  yellow0=(-0.15744,0.39396) green0=(-0.38808,0.47716)
+[INFO] batch 114/250: 0/1 성공 (16s), 누적 53/114
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=404
+[INFO] Trial 114: True  yellow0=(-0.15656,0.39297) green0=(-0.38674,0.47785)
+[INFO] batch 115/250: 1/1 성공 (10s), 누적 54/115
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 115: False  yellow0=(-0.15600,0.39271) green0=(-0.38698,0.47720)
+[INFO] batch 116/250: 0/1 성공 (17s), 누적 54/116
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 116: False  yellow0=(-0.15630,0.39337) green0=(-0.38784,0.47721)
+[INFO] batch 117/250: 0/1 성공 (17s), 누적 54/117
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=426
+[INFO] Trial 117: True  yellow0=(-0.15651,0.39289) green0=(-0.38745,0.47613)
+[INFO] batch 118/250: 1/1 성공 (10s), 누적 55/118
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 118: False  yellow0=(-0.15782,0.39310) green0=(-0.38823,0.47732)
+[INFO] batch 119/250: 0/1 성공 (16s), 누적 55/119
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=540
+[INFO] Trial 119: True  yellow0=(-0.15694,0.39322) green0=(-0.38737,0.47654)
+[INFO] batch 120/250: 1/1 성공 (13s), 누적 56/120
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=427
+[INFO] Trial 120: True  yellow0=(-0.15790,0.39350) green0=(-0.38814,0.47669)
+[INFO] batch 121/250: 1/1 성공 (10s), 누적 57/121
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 121: False  yellow0=(-0.15783,0.39362) green0=(-0.38798,0.47697)
+[INFO] batch 122/250: 0/1 성공 (16s), 누적 57/122
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=499
+[INFO] Trial 122: True  yellow0=(-0.15701,0.39343) green0=(-0.38651,0.47710)
+[INFO] batch 123/250: 1/1 성공 (12s), 누적 58/123
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=519
+[INFO] Trial 123: True  yellow0=(-0.15629,0.39250) green0=(-0.38670,0.47761)
+[INFO] batch 124/250: 1/1 성공 (12s), 누적 59/124
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=397
+[INFO] Trial 124: True  yellow0=(-0.15764,0.39347) green0=(-0.38657,0.47780)
+[INFO] batch 125/250: 1/1 성공 (10s), 누적 60/125
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 125: False  yellow0=(-0.15757,0.39419) green0=(-0.38698,0.47657)
+[INFO] batch 126/250: 0/1 성공 (17s), 누적 60/126
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 126: False  yellow0=(-0.15612,0.39382) green0=(-0.38758,0.47615)
+[INFO] batch 127/250: 0/1 성공 (16s), 누적 60/127
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 127: False  yellow0=(-0.15779,0.39286) green0=(-0.38777,0.47689)
+[INFO] batch 128/250: 0/1 성공 (17s), 누적 60/128
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=397
+[INFO] Trial 128: True  yellow0=(-0.15659,0.39443) green0=(-0.38747,0.47625)
+[INFO] batch 129/250: 1/1 성공 (10s), 누적 61/129
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=424
+[INFO] Trial 129: False  yellow0=(-0.15607,0.39253) green0=(-0.38670,0.47651)
+[INFO] batch 130/250: 0/1 성공 (10s), 누적 61/130
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=494
+[INFO] Trial 130: True  yellow0=(-0.15776,0.39429) green0=(-0.38823,0.47661)
+[INFO] batch 131/250: 1/1 성공 (12s), 누적 62/131
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=485
+[INFO] Trial 131: True  yellow0=(-0.15653,0.39376) green0=(-0.38729,0.47780)
+[INFO] batch 132/250: 1/1 성공 (11s), 누적 63/132
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=375
+[INFO] Trial 132: True  yellow0=(-0.15640,0.39318) green0=(-0.38759,0.47708)
+[INFO] batch 133/250: 1/1 성공 (9s), 누적 64/133
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=451
+[INFO] Trial 133: True  yellow0=(-0.15654,0.39295) green0=(-0.38690,0.47788)
+[INFO] batch 134/250: 1/1 성공 (11s), 누적 65/134
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 134: False  yellow0=(-0.15653,0.39263) green0=(-0.38689,0.47739)
+[INFO] batch 135/250: 0/1 성공 (17s), 누적 65/135
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 135: False  yellow0=(-0.15601,0.39327) green0=(-0.38705,0.47622)
+[INFO] batch 136/250: 0/1 성공 (17s), 누적 65/136
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 136: False  yellow0=(-0.15642,0.39303) green0=(-0.38709,0.47624)
+[INFO] batch 137/250: 0/1 성공 (17s), 누적 65/137
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 137: False  yellow0=(-0.15741,0.39354) green0=(-0.38686,0.47699)
+[INFO] batch 138/250: 0/1 성공 (17s), 누적 65/138
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=442
+[INFO] Trial 138: True  yellow0=(-0.15631,0.39325) green0=(-0.38772,0.47786)
+[INFO] batch 139/250: 1/1 성공 (11s), 누적 66/139
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=508
+[INFO] Trial 139: True  yellow0=(-0.15635,0.39315) green0=(-0.38824,0.47705)
+[INFO] batch 140/250: 1/1 성공 (12s), 누적 67/140
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 140: False  yellow0=(-0.15600,0.39291) green0=(-0.38804,0.47657)
+[INFO] batch 141/250: 0/1 성공 (17s), 누적 67/141
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=426
+[INFO] Trial 141: True  yellow0=(-0.15626,0.39268) green0=(-0.38771,0.47699)
+[INFO] batch 142/250: 1/1 성공 (10s), 누적 68/142
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 142: False  yellow0=(-0.15674,0.39338) green0=(-0.38681,0.47727)
+[INFO] batch 143/250: 0/1 성공 (17s), 누적 68/143
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 143: False  yellow0=(-0.15635,0.39360) green0=(-0.38733,0.47781)
+[INFO] batch 144/250: 0/1 성공 (16s), 누적 68/144
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=387
+[INFO] Trial 144: True  yellow0=(-0.15661,0.39323) green0=(-0.38633,0.47612)
+[INFO] batch 145/250: 1/1 성공 (9s), 누적 69/145
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 145: False  yellow0=(-0.15611,0.39383) green0=(-0.38631,0.47770)
+[INFO] batch 146/250: 0/1 성공 (16s), 누적 69/146
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=475
+[INFO] Trial 146: True  yellow0=(-0.15606,0.39412) green0=(-0.38698,0.47770)
+[INFO] batch 147/250: 1/1 성공 (11s), 누적 70/147
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 147: False  yellow0=(-0.15767,0.39384) green0=(-0.38684,0.47703)
+[INFO] batch 148/250: 0/1 성공 (16s), 누적 70/148
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 148: False  yellow0=(-0.15730,0.39442) green0=(-0.38626,0.47762)
+[INFO] batch 149/250: 0/1 성공 (16s), 누적 70/149
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 149: False  yellow0=(-0.15770,0.39320) green0=(-0.38791,0.47663)
+[INFO] batch 150/250: 0/1 성공 (17s), 누적 70/150
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=155
+[INFO] Trial 150: False  yellow0=(-0.15733,0.39416) green0=(-0.38662,0.47661)
+[INFO] batch 151/250: 0/1 성공 (4s), 누적 70/151
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=407
+[INFO] Trial 151: True  yellow0=(-0.15762,0.39249) green0=(-0.38715,0.47686)
+[INFO] batch 152/250: 1/1 성공 (10s), 누적 71/152
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=457
+[INFO] Trial 152: True  yellow0=(-0.15624,0.39342) green0=(-0.38657,0.47782)
+[INFO] batch 153/250: 1/1 성공 (11s), 누적 72/153
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 153: False  yellow0=(-0.15722,0.39353) green0=(-0.38666,0.47784)
+[INFO] batch 154/250: 0/1 성공 (17s), 누적 72/154
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=362
+[INFO] Trial 154: True  yellow0=(-0.15708,0.39301) green0=(-0.38822,0.47612)
+[INFO] batch 155/250: 1/1 성공 (8s), 누적 73/155
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=688
+[INFO] Trial 155: True  yellow0=(-0.15685,0.39414) green0=(-0.38781,0.47668)
+[INFO] batch 156/250: 1/1 성공 (16s), 누적 74/156
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=414
+[INFO] Trial 156: True  yellow0=(-0.15703,0.39307) green0=(-0.38642,0.47603)
+[INFO] batch 157/250: 1/1 성공 (10s), 누적 75/157
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=499
+[INFO] Trial 157: True  yellow0=(-0.15756,0.39347) green0=(-0.38720,0.47617)
+[INFO] batch 158/250: 1/1 성공 (12s), 누적 76/158
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 158: False  yellow0=(-0.15778,0.39268) green0=(-0.38696,0.47718)
+[INFO] batch 159/250: 0/1 성공 (16s), 누적 76/159
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 159: False  yellow0=(-0.15615,0.39325) green0=(-0.38815,0.47612)
+[INFO] batch 160/250: 0/1 성공 (17s), 누적 76/160
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 160: False  yellow0=(-0.15740,0.39298) green0=(-0.38710,0.47733)
+[INFO] batch 161/250: 0/1 성공 (16s), 누적 76/161
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 161: False  yellow0=(-0.15738,0.39387) green0=(-0.38636,0.47712)
+[INFO] batch 162/250: 0/1 성공 (16s), 누적 76/162
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 162: False  yellow0=(-0.15759,0.39330) green0=(-0.38644,0.47602)
+[INFO] batch 163/250: 0/1 성공 (18s), 누적 76/163
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 163: False  yellow0=(-0.15613,0.39329) green0=(-0.38762,0.47775)
+[INFO] batch 164/250: 0/1 성공 (16s), 누적 76/164
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=622
+[INFO] Trial 164: True  yellow0=(-0.15738,0.39280) green0=(-0.38806,0.47649)
+[INFO] batch 165/250: 1/1 성공 (15s), 누적 77/165
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 165: False  yellow0=(-0.15732,0.39333) green0=(-0.38672,0.47749)
+[INFO] batch 166/250: 0/1 성공 (17s), 누적 77/166
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=421
+[INFO] Trial 166: True  yellow0=(-0.15594,0.39358) green0=(-0.38777,0.47663)
+[INFO] batch 167/250: 1/1 성공 (10s), 누적 78/167
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=402
+[INFO] Trial 167: True  yellow0=(-0.15770,0.39325) green0=(-0.38817,0.47737)
+[INFO] batch 168/250: 1/1 성공 (10s), 누적 79/168
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=493
+[INFO] Trial 168: True  yellow0=(-0.15679,0.39433) green0=(-0.38656,0.47651)
+[INFO] batch 169/250: 1/1 성공 (11s), 누적 80/169
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=415
+[INFO] Trial 169: True  yellow0=(-0.15628,0.39330) green0=(-0.38765,0.47792)
+[INFO] batch 170/250: 1/1 성공 (10s), 누적 81/170
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 170: False  yellow0=(-0.15757,0.39419) green0=(-0.38694,0.47761)
+[INFO] batch 171/250: 0/1 성공 (16s), 누적 81/171
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 171: False  yellow0=(-0.15655,0.39256) green0=(-0.38700,0.47635)
+[INFO] batch 172/250: 0/1 성공 (16s), 누적 81/172
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 172: False  yellow0=(-0.15733,0.39304) green0=(-0.38746,0.47667)
+[INFO] batch 173/250: 0/1 성공 (16s), 누적 81/173
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 173: False  yellow0=(-0.15764,0.39419) green0=(-0.38635,0.47751)
+[INFO] batch 174/250: 0/1 성공 (17s), 누적 81/174
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 174: False  yellow0=(-0.15694,0.39324) green0=(-0.38796,0.47673)
+[INFO] batch 175/250: 0/1 성공 (17s), 누적 81/175
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=382
+[INFO] Trial 175: True  yellow0=(-0.15670,0.39417) green0=(-0.38705,0.47778)
+[INFO] batch 176/250: 1/1 성공 (9s), 누적 82/176
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=419
+[INFO] Trial 176: True  yellow0=(-0.15651,0.39246) green0=(-0.38692,0.47734)
+[INFO] batch 177/250: 1/1 성공 (10s), 누적 83/177
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 177: False  yellow0=(-0.15690,0.39424) green0=(-0.38773,0.47658)
+[INFO] batch 178/250: 0/1 성공 (17s), 누적 83/178
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=536
+[INFO] Trial 178: True  yellow0=(-0.15786,0.39264) green0=(-0.38629,0.47617)
+[INFO] batch 179/250: 1/1 성공 (13s), 누적 84/179
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=428
+[INFO] Trial 179: True  yellow0=(-0.15616,0.39260) green0=(-0.38776,0.47760)
+[INFO] batch 180/250: 1/1 성공 (10s), 누적 85/180
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 180: False  yellow0=(-0.15636,0.39372) green0=(-0.38793,0.47713)
+[INFO] batch 181/250: 0/1 성공 (17s), 누적 85/181
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=384
+[INFO] Trial 181: True  yellow0=(-0.15687,0.39396) green0=(-0.38665,0.47638)
+[INFO] batch 182/250: 1/1 성공 (10s), 누적 86/182
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=407
+[INFO] Trial 182: True  yellow0=(-0.15675,0.39412) green0=(-0.38701,0.47688)
+[INFO] batch 183/250: 1/1 성공 (10s), 누적 87/183
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 183: False  yellow0=(-0.15642,0.39438) green0=(-0.38642,0.47631)
+[INFO] batch 184/250: 0/1 성공 (14s), 누적 87/184
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=406
+[INFO] Trial 184: True  yellow0=(-0.15638,0.39317) green0=(-0.38664,0.47646)
+[INFO] batch 185/250: 1/1 성공 (6s), 누적 88/185
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 185: False  yellow0=(-0.15716,0.39316) green0=(-0.38803,0.47690)
+[INFO] batch 186/250: 0/1 성공 (10s), 누적 88/186
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 186: False  yellow0=(-0.15759,0.39361) green0=(-0.38791,0.47706)
+[INFO] batch 187/250: 0/1 성공 (11s), 누적 88/187
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 187: False  yellow0=(-0.15654,0.39333) green0=(-0.38629,0.47646)
+[INFO] batch 188/250: 0/1 성공 (10s), 누적 88/188
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 188: False  yellow0=(-0.15787,0.39406) green0=(-0.38632,0.47708)
+[INFO] batch 189/250: 0/1 성공 (10s), 누적 88/189
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=437
+[INFO] Trial 189: True  yellow0=(-0.15618,0.39340) green0=(-0.38678,0.47761)
+[INFO] batch 190/250: 1/1 성공 (7s), 누적 89/190
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=456
+[INFO] Trial 190: True  yellow0=(-0.15717,0.39338) green0=(-0.38677,0.47775)
+[INFO] batch 191/250: 1/1 성공 (7s), 누적 90/191
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 191: False  yellow0=(-0.15777,0.39267) green0=(-0.38638,0.47711)
+[INFO] batch 192/250: 0/1 성공 (10s), 누적 90/192
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=395
+[INFO] Trial 192: True  yellow0=(-0.15680,0.39398) green0=(-0.38781,0.47717)
+[INFO] batch 193/250: 1/1 성공 (6s), 누적 91/193
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 193: False  yellow0=(-0.15631,0.39411) green0=(-0.38824,0.47608)
+[INFO] batch 194/250: 0/1 성공 (10s), 누적 91/194
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 194: False  yellow0=(-0.15603,0.39256) green0=(-0.38826,0.47727)
+[INFO] batch 195/250: 0/1 성공 (10s), 누적 91/195
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 195: False  yellow0=(-0.15619,0.39333) green0=(-0.38746,0.47626)
+[INFO] batch 196/250: 0/1 성공 (11s), 누적 91/196
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=70
+[INFO] Trial 196: False  yellow0=(-0.15785,0.39366) green0=(-0.38826,0.47660)
+[INFO] batch 197/250: 0/1 성공 (1s), 누적 91/197
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=469
+[INFO] Trial 197: True  yellow0=(-0.15645,0.39259) green0=(-0.38697,0.47723)
+[INFO] batch 198/250: 1/1 성공 (7s), 누적 92/198
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=444
+[INFO] Trial 198: True  yellow0=(-0.15744,0.39263) green0=(-0.38693,0.47611)
+[INFO] batch 199/250: 1/1 성공 (7s), 누적 93/199
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 199: False  yellow0=(-0.15687,0.39425) green0=(-0.38695,0.47695)
+[INFO] batch 200/250: 0/1 성공 (10s), 누적 93/200
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 200: False  yellow0=(-0.15696,0.39285) green0=(-0.38652,0.47669)
+[INFO] batch 201/250: 0/1 성공 (10s), 누적 93/201
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 201: False  yellow0=(-0.15656,0.39384) green0=(-0.38641,0.47644)
+[INFO] batch 202/250: 0/1 성공 (10s), 누적 93/202
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=402
+[INFO] Trial 202: True  yellow0=(-0.15727,0.39275) green0=(-0.38654,0.47784)
+[INFO] batch 203/250: 1/1 성공 (6s), 누적 94/203
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 203: False  yellow0=(-0.15665,0.39425) green0=(-0.38777,0.47779)
+[INFO] batch 204/250: 0/1 성공 (10s), 누적 94/204
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=529
+[INFO] Trial 204: True  yellow0=(-0.15614,0.39423) green0=(-0.38749,0.47769)
+[INFO] batch 205/250: 1/1 성공 (8s), 누적 95/205
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 205: False  yellow0=(-0.15591,0.39258) green0=(-0.38656,0.47669)
+[INFO] batch 206/250: 0/1 성공 (10s), 누적 95/206
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 206: False  yellow0=(-0.15716,0.39435) green0=(-0.38746,0.47650)
+[INFO] batch 207/250: 0/1 성공 (10s), 누적 95/207
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=512
+[INFO] Trial 207: True  yellow0=(-0.15604,0.39263) green0=(-0.38765,0.47694)
+[INFO] batch 208/250: 1/1 성공 (8s), 누적 96/208
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=638
+[INFO] Trial 208: True  yellow0=(-0.15650,0.39267) green0=(-0.38674,0.47706)
+[INFO] batch 209/250: 1/1 성공 (10s), 누적 97/209
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 209: False  yellow0=(-0.15750,0.39408) green0=(-0.38675,0.47634)
+[INFO] batch 210/250: 0/1 성공 (10s), 누적 97/210
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 210: False  yellow0=(-0.15771,0.39410) green0=(-0.38821,0.47620)
+[INFO] batch 211/250: 0/1 성공 (10s), 누적 97/211
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 211: False  yellow0=(-0.15786,0.39284) green0=(-0.38732,0.47754)
+[INFO] batch 212/250: 0/1 성공 (10s), 누적 97/212
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 212: False  yellow0=(-0.15745,0.39346) green0=(-0.38641,0.47759)
+[INFO] batch 213/250: 0/1 성공 (10s), 누적 97/213
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=522
+[INFO] Trial 213: True  yellow0=(-0.15597,0.39336) green0=(-0.38823,0.47610)
+[INFO] batch 214/250: 1/1 성공 (8s), 누적 98/214
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 214: False  yellow0=(-0.15623,0.39432) green0=(-0.38746,0.47684)
+[INFO] batch 215/250: 0/1 성공 (10s), 누적 98/215
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=403
+[INFO] Trial 215: True  yellow0=(-0.15624,0.39260) green0=(-0.38792,0.47675)
+[INFO] batch 216/250: 1/1 성공 (6s), 누적 99/216
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 216: False  yellow0=(-0.15677,0.39329) green0=(-0.38778,0.47639)
+[INFO] batch 217/250: 0/1 성공 (10s), 누적 99/217
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=655
+[INFO] Trial 217: True  yellow0=(-0.15790,0.39444) green0=(-0.38687,0.47753)
+[INFO] batch 218/250: 1/1 성공 (10s), 누적 100/218
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 218: False  yellow0=(-0.15787,0.39371) green0=(-0.38657,0.47702)
+[INFO] batch 219/250: 0/1 성공 (10s), 누적 100/219
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 219: False  yellow0=(-0.15617,0.39353) green0=(-0.38822,0.47717)
+[INFO] batch 220/250: 0/1 성공 (10s), 누적 100/220
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=431
+[INFO] Trial 220: True  yellow0=(-0.15596,0.39390) green0=(-0.38679,0.47738)
+[INFO] batch 221/250: 1/1 성공 (7s), 누적 101/221
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 221: False  yellow0=(-0.15716,0.39310) green0=(-0.38681,0.47727)
+[INFO] batch 222/250: 0/1 성공 (10s), 누적 101/222
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 222: False  yellow0=(-0.15662,0.39351) green0=(-0.38693,0.47766)
+[INFO] batch 223/250: 0/1 성공 (10s), 누적 101/223
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 223: False  yellow0=(-0.15705,0.39357) green0=(-0.38656,0.47679)
+[INFO] batch 224/250: 0/1 성공 (10s), 누적 101/224
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=394
+[INFO] Trial 224: True  yellow0=(-0.15751,0.39415) green0=(-0.38789,0.47627)
+[INFO] batch 225/250: 1/1 성공 (6s), 누적 102/225
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=500
+[PLAY] step=0500 success=1/1 finished=1/1
+[INFO] Trial 225: True  yellow0=(-0.15642,0.39399) green0=(-0.38765,0.47755)
+[INFO] batch 226/250: 1/1 성공 (7s), 누적 103/226
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=359
+[INFO] Trial 226: False  yellow0=(-0.15699,0.39311) green0=(-0.38820,0.47657)
+[INFO] batch 227/250: 0/1 성공 (5s), 누적 103/227
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] env 0 success at step=628
+[INFO] Trial 227: True  yellow0=(-0.15694,0.39313) green0=(-0.38806,0.47749)
+[INFO] batch 228/250: 1/1 성공 (9s), 누적 104/228
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 228: False  yellow0=(-0.15778,0.39374) green0=(-0.38763,0.47716)
+[INFO] batch 229/250: 0/1 성공 (10s), 누적 104/229
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 229: False  yellow0=(-0.15649,0.39302) green0=(-0.38634,0.47674)
+[INFO] batch 230/250: 0/1 성공 (10s), 누적 104/230
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=499
+[INFO] Trial 230: True  yellow0=(-0.15595,0.39431) green0=(-0.38765,0.47650)
+[INFO] batch 231/250: 1/1 성공 (7s), 누적 105/231
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 231: False  yellow0=(-0.15769,0.39309) green0=(-0.38736,0.47654)
+[INFO] batch 232/250: 0/1 성공 (10s), 누적 105/232
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 232: False  yellow0=(-0.15601,0.39387) green0=(-0.38787,0.47667)
+[INFO] batch 233/250: 0/1 성공 (12s), 누적 105/233
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=399
+[INFO] Trial 233: True  yellow0=(-0.15669,0.39418) green0=(-0.38647,0.47753)
+[INFO] batch 234/250: 1/1 성공 (6s), 누적 106/234
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=487
+[INFO] Trial 234: True  yellow0=(-0.15627,0.39344) green0=(-0.38803,0.47652)
+[INFO] batch 235/250: 1/1 성공 (8s), 누적 107/235
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 235: False  yellow0=(-0.15737,0.39361) green0=(-0.38748,0.47615)
+[INFO] batch 236/250: 0/1 성공 (10s), 누적 107/236
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 236: False  yellow0=(-0.15691,0.39359) green0=(-0.38764,0.47674)
+[INFO] batch 237/250: 0/1 성공 (10s), 누적 107/237
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] env 0 success at step=532
+[INFO] Trial 237: True  yellow0=(-0.15659,0.39353) green0=(-0.38726,0.47724)
+[INFO] batch 238/250: 1/1 성공 (8s), 누적 108/238
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=452
+[INFO] Trial 238: True  yellow0=(-0.15692,0.39413) green0=(-0.38674,0.47697)
+[INFO] batch 239/250: 1/1 성공 (7s), 누적 109/239
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=317
+[INFO] Trial 239: False  yellow0=(-0.15605,0.39278) green0=(-0.38669,0.47742)
+[INFO] batch 240/250: 0/1 성공 (5s), 누적 109/240
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 240: False  yellow0=(-0.15599,0.39405) green0=(-0.38767,0.47698)
+[INFO] batch 241/250: 0/1 성공 (10s), 누적 109/241
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=440
+[INFO] Trial 241: True  yellow0=(-0.15749,0.39248) green0=(-0.38692,0.47766)
+[INFO] batch 242/250: 1/1 성공 (7s), 누적 110/242
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 242: False  yellow0=(-0.15623,0.39282) green0=(-0.38711,0.47673)
+[INFO] batch 243/250: 0/1 성공 (10s), 누적 110/243
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] env 0 terminated at step=113
+[INFO] Trial 243: False  yellow0=(-0.15700,0.39257) green0=(-0.38679,0.47629)
+[INFO] batch 244/250: 0/1 성공 (2s), 누적 110/244
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 244: False  yellow0=(-0.15720,0.39300) green0=(-0.38695,0.47781)
+[INFO] batch 245/250: 0/1 성공 (10s), 누적 110/245
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 245: False  yellow0=(-0.15620,0.39394) green0=(-0.38744,0.47764)
+[INFO] batch 246/250: 0/1 성공 (10s), 누적 110/246
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] env 0 success at step=435
+[INFO] Trial 246: True  yellow0=(-0.15689,0.39332) green0=(-0.38630,0.47609)
+[INFO] batch 247/250: 1/1 성공 (7s), 누적 111/247
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 247: False  yellow0=(-0.15685,0.39286) green0=(-0.38658,0.47664)
+[INFO] batch 248/250: 0/1 성공 (10s), 누적 111/248
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] step=0400 success=0/1 finished=0/1
+[PLAY] step=0500 success=0/1 finished=0/1
+[PLAY] step=0600 success=0/1 finished=0/1
+[PLAY] step=0700 success=0/1 finished=0/1
+[INFO] Trial 248: False  yellow0=(-0.15740,0.39281) green0=(-0.38700,0.47648)
+[INFO] batch 249/250: 0/1 성공 (10s), 누적 111/249
+[PLAY] step=0000 success=0/1 finished=0/1
+[PLAY] step=0100 success=0/1 finished=0/1
+[PLAY] step=0200 success=0/1 finished=0/1
+[PLAY] step=0300 success=0/1 finished=0/1
+[PLAY] env 0 success at step=384
+[INFO] Trial 249: True  yellow0=(-0.15754,0.39268) green0=(-0.38810,0.47798)
+[INFO] batch 250/250: 1/1 성공 (6s), 누적 112/250
+Successful trials: 112, out of 250
+Success rate: 0.448
+Trial Results: [False, True, True, False, False, True, True, True, False, False, False, True, False, True, True, False, False, True, True, False, True, False, True, True, True, True, False, False, True, True, True, False, False, True, False, False, False, True, False, False, False, True, True, False, False, False, False, True, False, True, False, False, False, True, True, True, False, True, False, False, False, False, True, True, True, True, False, False, False, False, False, False, False, False, True, True, True, False, False, True, True, False, True, True, True, True, False, False, True, True, False, True, False, True, False, False, False, True, True, True, False, False, False, False, False, True, False, True, True, True, True, False, False, False, True, False, False, True, False, True, True, False, True, True, True, False, False, False, True, False, True, True, True, True, False, False, False, False, True, True, False, True, False, False, True, False, True, False, False, False, False, True, True, False, True, True, True, True, False, False, False, False, False, False, True, False, True, True, True, True, False, False, False, False, False, True, True, False, True, True, False, True, True, False, True, False, False, False, False, True, True, False, True, False, False, False, False, True, True, False, False, False, True, False, True, False, False, True, True, False, False, False, False, True, False, True, False, True, False, False, True, False, False, False, True, True, False, True, False, False, True, False, False, True, True, False, False, True, True, False, False, True, False, False, False, False, True, False, False, True]
